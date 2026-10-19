@@ -31,6 +31,7 @@ const RENAMES = {
   "weframemedia-management.png": "wfm-management",
   "weframe-media-preview.png": "weframe-media",
   "the-seven-saints-preview.png": "the-seven-saints",
+  "MCPHANTOM THUMBNAIL 2.png": "mcphantom",
 };
 
 const SKIP = /^og-[a-z0-9-]+\.(png|jpe?g)$/i;

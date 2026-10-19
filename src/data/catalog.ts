@@ -927,9 +927,9 @@ export const catalog: CatalogItem[] = [
     role: "Architecture & threat model · directed the build · reviewed every decision",
     match: 99,
     accent: ["#e50914", "#3a0608"],
-    image: "/poster-mcphantom.webp",
-    banner: "/spot-mcphantom.webp",
-    heroArt: "/spot-mcphantom.webp",
+    image: "/mcphantom.webp",
+    banner: "/mcphantom.webp",
+    heroArt: "/mcphantom.webp",
     trailer: {
       src: MEDIA.mcphantomDemo,
       poster: MEDIA.mcphantomDemoPoster,

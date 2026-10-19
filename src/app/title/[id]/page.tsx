@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,8 +49,10 @@ export async function generateMetadata({
   const title = `${item.title} — a ${item.category === "cybersecurity" ? "security" : item.category === "ops" ? "AI & automation" : "web"} project by ${PERSON.name}`;
   const description = item.copy.recruiter.blurb;
   const path = `/title/${item.id}`;
-  // social cards use the JPG (WebP/AVIF unfurl unreliably on LinkedIn & co.)
-  const image = OG_IMAGE;
+  // social cards use the JPG (WebP/AVIF unfurl unreliably on LinkedIn & co.);
+  // a title's own card (scripts/build-posters.mjs og:<id>) wins when it exists
+  const own = `/og-${item.id}.jpg`;
+  const image = existsSync(join(process.cwd(), "public", own)) ? own : OG_IMAGE;
   return {
     title,
     description,

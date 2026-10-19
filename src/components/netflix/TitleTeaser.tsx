@@ -34,13 +34,15 @@ export default function TitleTeaser({
       href={`/title/${item.id}`}
       className="group grid overflow-hidden rounded-md bg-[#2a2a2a] transition hover:ring-2 hover:ring-white/30 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
     >
-      <div className="aspect-video w-full overflow-hidden sm:aspect-auto sm:h-full">
+      {/* on the art's own ink, so a taller column letterboxes invisibly */}
+      <div className="flex aspect-video w-full items-center overflow-hidden bg-[var(--nf-bg-deep)] sm:aspect-auto sm:h-full">
         {art && (
           <Picture
             src={art}
             alt=""
             variant="tile"
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+            // contain: the backdrop diagram is too wide to survive a side crop
+            className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.03]"
           />
         )}
       </div>

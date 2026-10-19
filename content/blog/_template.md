@@ -9,7 +9,7 @@ project: mcphantom
 draft: true
 # Optional:
 # updated: 2026-10-23
-# cover: /spot-mcphantom.webp       (defaults to the project's art)
+# cover: /mcphantom.webp            (defaults to the project's art)
 # og_image: /og-mcphantom.jpg       (defaults to the project's social card)
 # canonical: https://…              (defaults to this site — keep it, dev.to points here)
 ---

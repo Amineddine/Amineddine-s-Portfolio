@@ -9,7 +9,7 @@
 //   updated: 2026-10-23         # optional
 //   tags: [mcp, security]
 //   project: mcphantom          # optional catalog id — links post ↔ title
-//   cover: /spot-mcphantom.webp # optional; defaults to the project's art
+//   cover: /mcphantom.webp      # optional; defaults to the project's art
 //   og_image: /og-mcphantom.jpg # optional; defaults to the project's og card
 //   canonical: https://…        # optional; defaults to this site's URL
 //   draft: true                 # optional; drafts only render in `next dev`

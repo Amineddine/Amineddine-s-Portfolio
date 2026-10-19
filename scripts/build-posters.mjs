@@ -15,10 +15,11 @@ const ALL = [
   "about-amineddine", "skill-frontend", "skill-backend", "skill-security", "skill-ops",
   "exp-product", "exp-security", "exp-collab", "exp-premium",
   "cert-fullstack", "cert-attack", "cert-filesec", "cert-soc", "cert-founder", "cert-cloud",
-  "mcphantom",
 ];
-const SPOTS = ["sigmapack-builder", "attck-tagger", "mcphantom"];
-const OGS = ["mcphantom"];
+const SPOTS = ["sigmapack-builder", "attck-tagger"];
+// titles whose og-<id>.jpg is rendered from the Poster (none yet — MCPhantom's
+// card is cut from its real key art, so it must not be regenerated here)
+const OGS = [];
 const jobs = (process.argv.slice(2).length
   ? process.argv.slice(2)
   : [...ALL, ...SPOTS.map((s) => `spot:${s}`), ...OGS.map((s) => `og:${s}`)]
