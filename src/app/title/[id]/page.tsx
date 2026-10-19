@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { catalogById, titlePageItems } from "@/data/catalog";
+import { getPosts } from "@/lib/blog";
 import { PERSONAS, type Persona } from "@/lib/types";
 import Browse from "@/components/netflix/Browse";
 import JsonLd from "@/components/seo/JsonLd";
@@ -67,6 +68,7 @@ export default async function TitlePage({
   if (!item) notFound();
 
   const live = item.links.demo ?? item.links.github;
+  const article = getPosts().find((post) => post.project === item.id);
 
   return (
     <>
@@ -129,6 +131,12 @@ export default async function TitlePage({
               <a href={live} target="_blank" rel="noopener noreferrer">{`Visit ${item.title}`}</a>
             </p>
           )
+        )}
+
+        {article && (
+          <p>
+            Read the article: <Link href={`/blog/${article.slug}`}>{article.title}</Link>
+          </p>
         )}
 
         <p>

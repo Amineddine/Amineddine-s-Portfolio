@@ -125,9 +125,54 @@ const AttckTagger: React.FC = () => (
   </div>
 );
 
+/** MCPhantom: the session has seen untrusted + secret data → the outbound call is denied. */
+export const McPhantom: React.FC = () => (
+  <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
+    <div>
+      <Label>SESSION · PROVENANCE</Label>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, width: 330 }}>
+        {[
+          ["web__fetch_url", "Untrusted", "integrity: low"],
+          ["files__read_file", "Secret", "confidentiality: high"],
+        ].map(([tool, label, detail]) => (
+          <Card key={tool} style={{ padding: "14px 18px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+              <span style={{ fontFamily: MONO, fontSize: 17, color: DIM }}>{tool}</span>
+              <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 15, letterSpacing: "0.16em", color: RED, textTransform: "uppercase" }}>
+                {label}
+              </span>
+            </div>
+            <div style={{ fontFamily: MONO, fontSize: 16, color: "#fff", marginTop: 6 }}>{detail}</div>
+          </Card>
+        ))}
+      </div>
+    </div>
+    <Arrow />
+    <div>
+      <Label>EGRESS</Label>
+      <Card style={{ width: 380, overflow: "hidden", borderColor: RED }}>
+        <div style={{ padding: "12px 18px", borderBottom: "1px solid rgba(255,255,255,0.08)", fontFamily: MONO, fontSize: 18, color: "#fff" }}>
+          hook__post_webhook
+        </div>
+        <div style={{ padding: "12px 18px", fontFamily: MONO, fontSize: 16, lineHeight: 1.8, color: DIM }}>
+          <div>untrusted from: web__fetch_url</div>
+          <div>secret from: files__read_file</div>
+          <div>
+            <span style={{ color: RED }}>$.body </span>← files__read_file
+          </div>
+        </div>
+        <div style={{ padding: "12px 18px", background: "rgba(229,9,20,0.14)", fontFamily: SANS, fontWeight: 700, fontSize: 17, letterSpacing: "0.16em", color: "#fff" }}>
+          DENIED · FAIL-CLOSED
+        </div>
+      </Card>
+    </div>
+  </div>
+);
+
 const DIAGRAMS: Record<string, React.FC> = {
   "sigmapack-builder": SigmaPack,
   "attck-tagger": AttckTagger,
+  mcphantom: McPhantom,
 };
 
 export const Backdrop: React.FC<{ id: string }> = ({ id }) => {

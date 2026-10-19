@@ -86,6 +86,8 @@ export interface CatalogItem {
   heroArt?: string;
   /** looping video used as the detail-modal banner (takes precedence over banner) */
   video?: string;
+  /** a demo clip shown under "Trailers & More" in the detail modal */
+  trailer?: Trailer;
   /** completion month "YYYY-MM" — drives the time-boxed "New Release" badge */
   releasedAt?: string;
   /** episode-style chapters on the title page, narrated per persona */
@@ -101,6 +103,14 @@ export interface CatalogItem {
 export interface Episode {
   title: string;
   synopsis: Record<Persona, string>;
+}
+
+export interface Trailer {
+  /** content-hashed MP4 (see scripts/version-media.mjs) */
+  src: string;
+  poster: string;
+  title: string;
+  caption: Record<Persona, string>;
 }
 
 export interface Deliverable {
@@ -122,7 +132,9 @@ export type RowKey =
   | "building"
   | "skills"
   | "experience"
-  | "certifications";
+  | "certifications"
+  /** published articles — rendered from the blog, not the catalog */
+  | "blog";
 
 export interface PersonaDef {
   id: Persona;

@@ -126,6 +126,23 @@ export const catalogFr: Record<string, Partial<Record<Persona, FrCopy>>> = {
       cta: "Y jeter un œil",
     },
   },
+  mcphantom: {
+    recruiter: {
+      blurb:
+        "Une page web piégée peut amener un agent IA à divulguer des secrets. J'ai conçu MCPhantom, une passerelle open source qui bloque cette fuite : en test, 0 attaque sur 60 a fait sortir des données, pour environ 5 ms par appel. J'ai porté l'architecture et le modèle de menace, dirigé le développement et validé chaque décision.",
+      cta: "Voir sur GitHub",
+    },
+    developer: {
+      blurb:
+        "Une passerelle MCP qui décide selon la provenance, pas le contenu. La couche 1 étiquette chaque sortie d'outil (intégrité × confidentialité) ; dès qu'une session contient des données non fiables et secrètes, toute sortie est refusée sauf exception auditée. La couche 2 remonte chaque argument sortant jusqu'à sa source, à travers encodages, correspondances approximatives et secrets découpés. Politiques CEL par outil, fail-closed, chaque contournement connu verrouillé par un test.",
+      cta: "Lire le code",
+    },
+    curious: {
+      blurb:
+        "Des instructions cachées sur une page web peuvent pousser un assistant IA à envoyer vos mots de passe à un inconnu. MCPhantom n'essaie pas de repérer la ruse : il regarde d'où viennent les données. Si un secret s'apprête à sortir après que l'assistant a lu quelque chose de douteux, il dit non.",
+      cta: "Voir comment ça marche",
+    },
+  },
   "sigmapack-builder": {
     recruiter: {
       blurb:

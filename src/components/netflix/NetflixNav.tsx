@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { usePersona } from "@/context/PersonaContext";
 import { billboardId } from "@/data/catalog";
@@ -10,18 +12,25 @@ import PersonaSwitcher from "./PersonaSwitcher";
 import { BriefcaseIcon } from "./icons";
 import AzMark from "@/components/brand/AzMark";
 
-type NavKey = "home" | "projects" | "skills" | "about" | "contact";
-const navItems: { key: NavKey; action: (open: (id: string) => void) => void }[] = [
+type NavKey = "home" | "projects" | "skills" | "about" | "blog" | "contact";
+// Browse-page actions. Off the browse page (the blog), every item except
+// Contact (each page has the footer) and Blog leads back to the browse page.
+const navItems: { key: NavKey; action?: (open: (id: string) => void) => void }[] = [
   { key: "home", action: () => scrollToTop() },
   { key: "projects", action: () => scrollToId("row-web") },
   { key: "skills", action: () => scrollToId("row-skills") },
   { key: "about", action: (open) => open(billboardId) },
+  { key: "blog" }, // a real link — see below
   { key: "contact", action: () => scrollToId("contact") },
 ];
 
 export default function NetflixNav() {
-  const { openItem, locale } = usePersona();
+  const { openItem, locale, persona } = usePersona();
   const strings = t(locale);
+  const router = useRouter();
+  const pathname = usePathname();
+  const onBlog = pathname.startsWith("/blog");
+  const browseHref = `/browse/${persona ?? "developer"}`;
   const [solid, setSolid] = useState(false);
 
   useEffect(() => {
@@ -43,7 +52,7 @@ export default function NetflixNav() {
       <nav className="flex h-[var(--nav-h)] items-center gap-3 px-4 sm:gap-6 md:px-[clamp(1rem,4vw,3.75rem)]">
         <button
           type="button"
-          onClick={scrollToTop}
+          onClick={() => (onBlog ? router.push(browseHref) : scrollToTop())}
           className="flex shrink-0 items-center"
           aria-label="Amineddine Znin — back to top"
         >
@@ -57,13 +66,25 @@ export default function NetflixNav() {
         <ul className="hidden items-center gap-5 md:flex">
           {navItems.map((item) => (
             <li key={item.key}>
-              <button
-                type="button"
-                onClick={() => item.action(openItem)}
-                className="text-sm text-[#e5e5e5] transition-colors duration-200 hover:text-white"
-              >
-                {strings.nav[item.key]}
-              </button>
+              {item.key === "blog" ? (
+                <Link
+                  href="/blog"
+                  aria-current={onBlog ? "page" : undefined}
+                  className={`text-sm transition-colors duration-200 hover:text-white ${onBlog ? "font-semibold text-white" : "text-[#e5e5e5]"}`}
+                >
+                  {strings.nav.blog}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onBlog && item.key !== "contact" ? router.push(browseHref) : item.action?.(openItem)
+                  }
+                  className="text-sm text-[#e5e5e5] transition-colors duration-200 hover:text-white"
+                >
+                  {strings.nav[item.key]}
+                </button>
+              )}
             </li>
           ))}
         </ul>

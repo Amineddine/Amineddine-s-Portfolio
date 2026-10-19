@@ -4,6 +4,7 @@ import { catalog, titlePageItems } from "@/data/catalog";
 import { personas } from "@/data/personas";
 import { PERSONAS, type CatalogItem } from "@/lib/types";
 import { PERSON, PERSON_DESCRIPTION, SITE_URL } from "@/lib/seo";
+import { getPosts } from "@/lib/blog";
 
 const certs = catalog.filter((i) => i.type === "certification");
 
@@ -51,6 +52,14 @@ export function buildLlmsTxt(full = false): string {
     section("Web projects", web),
     section("AI automation & internal platforms", ai),
     section("Security projects (open source)", security),
+    [
+      "## Blog",
+      "",
+      `- ${SITE_URL}/blog — long-form write-ups on the work (RSS: ${SITE_URL}/blog/feed.xml)`,
+      ...getPosts().map(
+        (post) => `- **${post.title}** (${post.date}) — ${post.description} ${SITE_URL}/blog/${post.slug}`,
+      ),
+    ].join("\n"),
     [
       "## Certifications",
       "",

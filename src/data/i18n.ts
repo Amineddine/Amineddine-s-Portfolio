@@ -21,7 +21,7 @@ interface UIStrings {
   gateHeading: string;
   gateSub: string;
   switchHeading: string;
-  nav: { home: string; projects: string; skills: string; about: string; contact: string };
+  nav: { home: string; projects: string; skills: string; about: string; blog: string; contact: string };
   resume: string;
   clickToSkip: string;
   moreLikeThis: string;
@@ -32,6 +32,11 @@ interface UIStrings {
   episodes: string;
   episode: (n: number) => string;
   extras: string;
+  trailers: string;
+  fullscreen: string;
+  readArticle: string;
+  article: string;
+  minRead: (n: number) => string;
   sameClient: string;
   privateNote: string;
   topTen: (n: number) => string;
@@ -55,7 +60,7 @@ const en: UIStrings = {
   gateSub:
     "Same projects, three narrations. Pick the voice you want the work told in — switch anytime from the avatar up top.",
   switchHeading: "Re-watch in another language",
-  nav: { home: "Home", projects: "Projects", skills: "Skills", about: "About", contact: "Contact" },
+  nav: { home: "Home", projects: "Projects", skills: "Skills", about: "About", blog: "Blog", contact: "Contact" },
   resume: "Résumé",
   clickToSkip: "Click to skip",
   moreLikeThis: "More Like This",
@@ -66,6 +71,11 @@ const en: UIStrings = {
   episodes: "Episodes",
   episode: (n) => `Episode ${n}`,
   extras: "Deliverables",
+  trailers: "Trailers & More",
+  fullscreen: "play fullscreen",
+  readArticle: "Read the article",
+  article: "Article",
+  minRead: (n) => `${n} min read`,
   sameClient: "Same client",
   privateNote: "Private build — login-gated, so there's no public link. Ask for a walkthrough.",
   topTen: (n) => `Number ${n} in the Top 10`,
@@ -100,7 +110,7 @@ const fr: UIStrings = {
   gateSub:
     "Mêmes projets, trois narrations. Choisissez la voix qui vous parle — changez à tout moment depuis l'avatar en haut.",
   switchHeading: "Revoir dans une autre langue",
-  nav: { home: "Accueil", projects: "Projets", skills: "Compétences", about: "À propos", contact: "Contact" },
+  nav: { home: "Accueil", projects: "Projets", skills: "Compétences", about: "À propos", blog: "Blog", contact: "Contact" },
   resume: "CV",
   clickToSkip: "Cliquez pour passer",
   moreLikeThis: "À voir aussi",
@@ -111,6 +121,11 @@ const fr: UIStrings = {
   episodes: "Épisodes",
   episode: (n) => `Épisode ${n}`,
   extras: "Livrables",
+  trailers: "Bandes-annonces et plus",
+  fullscreen: "lire en plein écran",
+  readArticle: "Lire l'article",
+  article: "Article",
+  minRead: (n) => `${n} min de lecture`,
   sameClient: "Même client",
   privateNote: "Projet privé — protégé par connexion, donc pas de lien public. Demandez une démo.",
   topTen: (n) => `Numéro ${n} du Top 10`,
@@ -177,6 +192,7 @@ const personaFr: Record<Persona, PersonaText> = {
       skills: "Compétences recherchées",
       experience: "Mon parcours",
       certifications: "Certifications",
+      blog: "Articles & recherche",
     },
   },
   developer: {
@@ -199,6 +215,7 @@ const personaFr: Record<Persona, PersonaText> = {
       skills: "Compétences & stack",
       experience: "Défis techniques",
       certifications: "Certifs & formations",
+      blog: "Articles techniques",
     },
   },
   curious: {
@@ -221,6 +238,7 @@ const personaFr: Record<Persona, PersonaText> = {
       skills: "Ce que je sais faire",
       experience: "L'histoire jusqu'ici",
       certifications: "Mes badges",
+      blog: "Les coulisses des projets",
     },
   },
 };

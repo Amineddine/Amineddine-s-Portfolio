@@ -25,6 +25,8 @@ export const RemotionRoot: React.FC = () => {
       <Still id="Favicon" component={Favicon} width={512} height={512} />
       {/* card art for items without a screenshot — props: { id } */}
       <Still id="Poster" component={Poster} width={1600} height={900} defaultProps={{ id: "skill-frontend" }} />
+      {/* per-title social card: the poster at 1.9:1, downscaled to 1200×630 JPG — props: { id } */}
+      <Still id="PosterOg" component={Poster} width={1600} height={840} defaultProps={{ id: "mcphantom" }} />
       {/* billboard spotlight backdrops — props: { id } */}
       <Still id="Backdrop" component={Backdrop} width={1600} height={900} defaultProps={{ id: "sigmapack-builder" }} />
       {/* 10s @ 30fps, 2:1 — the "Why hire me" detail-modal banner */}

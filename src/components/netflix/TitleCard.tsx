@@ -16,7 +16,7 @@ import {
 } from "./icons";
 import { EASE_OUT } from "@/lib/motion";
 
-const CARD_W = "clamp(150px, 42vw, 256px)";
+export const CARD_W = "clamp(150px, 42vw, 256px)";
 
 export default function TitleCard({ item, rank }: { item: CatalogItem; rank?: number }) {
   const { persona, openItem, locale } = usePersona();

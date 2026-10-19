@@ -16,6 +16,8 @@ const MEDIA = {
   reelMp4: "cold-open.mp4",
   reelPoster: "cold-open-poster.webp",
   aboutCard: "about-card.mp4",
+  mcphantomDemo: "mcphantom-demo.mp4",
+  mcphantomDemoPoster: "mcphantom-demo-poster.webp",
 };
 
 const out = {};

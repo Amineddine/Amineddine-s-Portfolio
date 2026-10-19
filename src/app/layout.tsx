@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { PersonaProvider } from "@/context/PersonaContext";
+import { PostsProvider } from "@/context/PostsContext";
+import { getPostSummaries } from "@/lib/blog";
 import LenisProvider from "@/components/netflix/LenisProvider";
 import { OG_IMAGE, SITE_URL } from "@/lib/seo";
 
@@ -72,6 +74,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* in <head> directly: per-page `alternates` would replace a metadata-level entry */}
+        <link rel="alternate" type="application/rss+xml" title="Amineddine Znin — Blog" href="/blog/feed.xml" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -85,7 +89,9 @@ export default function RootLayout({
       </head>
       <body>
         <PersonaProvider>
-          <LenisProvider>{children}</LenisProvider>
+          <PostsProvider posts={getPostSummaries()}>
+            <LenisProvider>{children}</LenisProvider>
+          </PostsProvider>
         </PersonaProvider>
       </body>
     </html>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import type { CatalogItem } from "@/lib/types";
 import TitleCard from "./TitleCard";
 import { ChevronIcon } from "./icons";
@@ -9,14 +9,17 @@ import { ChevronIcon } from "./icons";
 export default function ContentRow({
   id,
   title,
-  items,
+  items = [],
   numbered = false,
+  children,
 }: {
   id: string;
   title: string;
-  items: CatalogItem[];
+  items?: CatalogItem[];
   /** ranked "Top 10" shelf with outlined numerals */
   numbered?: boolean;
+  /** custom cards (e.g. blog posts) in place of catalog items */
+  children?: ReactNode;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef(null);
@@ -28,7 +31,7 @@ export default function ContentRow({
     track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: "smooth" });
   };
 
-  if (items.length === 0) return null;
+  if (!children && items.length === 0) return null;
 
   return (
     <section id={id} className="row-section relative py-3 md:py-4">
@@ -54,13 +57,14 @@ export default function ContentRow({
         </button>
 
         <div ref={trackRef} className="row-track">
-          {items.map((item, i) => (
-            <TitleCard
-              key={`${id}-${item.id}`}
-              item={item}
-              rank={numbered ? i + 1 : undefined}
-            />
-          ))}
+          {children ??
+            items.map((item, i) => (
+              <TitleCard
+                key={`${id}-${item.id}`}
+                item={item}
+                rank={numbered ? i + 1 : undefined}
+              />
+            ))}
         </div>
 
         <button

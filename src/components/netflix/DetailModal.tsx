@@ -1,8 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useCallback, useEffect } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useRef } from "react";
 import { usePersona } from "@/context/PersonaContext";
+import { usePostFor } from "@/context/PostsContext";
 import { catalogById, getItem, isNewRelease, relatedTo } from "@/data/catalog";
 import { itemCopy, t, type Locale } from "@/data/i18n";
 import type { CatalogItem, LinkKind, Persona } from "@/lib/types";
@@ -14,6 +16,7 @@ import {
   CloseIcon,
   GithubIcon,
   ExternalIcon,
+  ExpandIcon,
 } from "./icons";
 import { EASE_OUT } from "@/lib/motion";
 
@@ -141,6 +144,7 @@ function ModalBody({
   const reduce = useReducedMotion();
   const fresh = isNewRelease(item);
   const companion = item.companionId ? catalogById[item.companionId] : undefined;
+  const article = usePostFor(item.id);
   const links = Object.entries(item.links) as [LinkKind, string][];
 
   const linkLabel = (kind: LinkKind): string => {
@@ -276,6 +280,18 @@ function ModalBody({
             </button>
           )}
 
+          {article && (
+            <Link
+              href={`/blog/${article.slug}`}
+              className="mt-4 inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 px-3 py-1 text-xs text-white/85 transition hover:border-white"
+            >
+              <span className="shrink-0 rounded-sm bg-nf-red px-1.5 font-semibold uppercase tracking-[0.14em] text-white">
+                {strings.readArticle}
+              </span>
+              <span className="truncate">{article.title}</span> →
+            </Link>
+          )}
+
           {links.length > 0 && (
             <div className="mt-5 flex flex-wrap gap-2.5">
               {links.map(([kind, href]) => (
@@ -309,6 +325,30 @@ function ModalBody({
           />
         </div>
       </div>
+
+      {/* trailer (a demo clip, framed like the deliverable tiles) */}
+      {item.trailer && (
+        <section className="px-5 pb-8 md:px-10" aria-labelledby="trailers-heading">
+          <h3 id="trailers-heading" className="mb-4 text-xl font-semibold text-white">
+            {strings.trailers}
+          </h3>
+          <figure className="overflow-hidden rounded-md bg-[#2a2a2a]">
+            <TrailerVideo
+              src={item.trailer.src}
+              poster={item.trailer.poster}
+              label={`${item.title} — ${item.trailer.title}`}
+              expandLabel={strings.fullscreen}
+              autoPlay={!reduce}
+            />
+            <figcaption className="p-3">
+              <span className="text-sm font-semibold text-white">{item.trailer.title}</span>
+              <p className="mt-1 text-xs leading-snug text-white/70">
+                {item.trailer.caption[persona]}
+              </p>
+            </figcaption>
+          </figure>
+        </section>
+      )}
 
       {/* deliverables (one title, several shipped pieces) */}
       {item.deliverables && item.deliverables.length > 0 && (
@@ -422,5 +462,85 @@ function MetaLine({ label, value }: { label: string; value: string }) {
       <span className="text-white/55">{label}: </span>
       <span className="text-white/85">{value}</span>
     </p>
+  );
+}
+
+/**
+ * Inline, muted, looping trailer. A tap hands it to the browser's own
+ * fullscreen video (native controls on, only while fullscreen) — the terminal
+ * text in a demo is too small to read inline on a phone.
+ */
+function TrailerVideo({
+  src,
+  poster,
+  label,
+  expandLabel,
+  autoPlay,
+}: {
+  src: string;
+  poster: string;
+  label: string;
+  expandLabel: string;
+  autoPlay: boolean;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // native controls only while fullscreen; back to the quiet inline loop after
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const onExit = () => {
+      if (document.fullscreenElement) return;
+      video.controls = false;
+      if (!autoPlay) video.pause();
+    };
+    document.addEventListener("fullscreenchange", onExit);
+    video.addEventListener("webkitendfullscreen", onExit);
+    return () => {
+      document.removeEventListener("fullscreenchange", onExit);
+      video.removeEventListener("webkitendfullscreen", onExit);
+    };
+  }, [autoPlay]);
+
+  const expand = () => {
+    const video = videoRef.current as
+      | (HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+      | null;
+    if (!video) return;
+    video.controls = true;
+    void video.play().catch(() => {});
+    // refused (e.g. no user activation) → stay the quiet inline loop
+    if (video.requestFullscreen) void video.requestFullscreen().catch(() => (video.controls = false));
+    else video.webkitEnterFullscreen?.(); // iOS Safari: video-only fullscreen
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={expand}
+      aria-label={`${label} — ${expandLabel}`}
+      className="group relative block aspect-[9/4] w-full cursor-zoom-in bg-black"
+    >
+      <video
+        ref={videoRef}
+        className="h-full w-full object-contain"
+        poster={poster}
+        autoPlay={autoPlay}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden
+        tabIndex={-1}
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+      <span
+        aria-hidden
+        className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#181818]/80 text-white/85 transition group-hover:bg-[#181818] group-hover:text-white"
+      >
+        <ExpandIcon width={15} height={15} />
+      </span>
+    </button>
   );
 }

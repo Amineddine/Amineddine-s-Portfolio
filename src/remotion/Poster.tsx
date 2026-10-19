@@ -3,6 +3,7 @@ import { AbsoluteFill, Img, staticFile } from "remotion";
 import { loadFont as loadBebas } from "@remotion/google-fonts/BebasNeue";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono";
+import { McPhantom } from "./Backdrop";
 
 // ───────────────────────────────────────────────────────────────────────────
 // Card art for catalog items that have no real screenshot (bio, skills,
@@ -19,7 +20,7 @@ const RED = "#E50914";
 const INK = "#0b0b0b";
 const DIM = "rgba(255,255,255,0.62)";
 
-type Kind = "bio" | "skill" | "principle" | "credential";
+type Kind = "bio" | "skill" | "principle" | "credential" | "project";
 interface Spec {
   kind: Kind;
   title: string;
@@ -44,6 +45,7 @@ export const POSTER_IDS = [
   "cert-soc",
   "cert-founder",
   "cert-cloud",
+  "mcphantom",
 ] as const;
 
 const KIND_LABEL: Record<Kind, string> = {
@@ -51,6 +53,7 @@ const KIND_LABEL: Record<Kind, string> = {
   skill: "Skill",
   principle: "How I work",
   credential: "Credential · 2025",
+  project: "Open source · Security",
 };
 
 // ── motifs ──────────────────────────────────────────────────────────────────
@@ -298,6 +301,13 @@ const BioMotif: React.FC = () => (
   </div>
 );
 
+// the billboard diagram, shrunk to sit beside the poster title
+const McPhantomMotif: React.FC = () => (
+  <div style={{ transform: "scale(0.92)", transformOrigin: "right center" }}>
+    <McPhantom />
+  </div>
+);
+
 // ── content ─────────────────────────────────────────────────────────────────
 const credential = (title: string, tags: string[], issuer?: string): Spec => ({
   kind: "credential",
@@ -323,6 +333,7 @@ const SPECS: Record<(typeof POSTER_IDS)[number], Spec> = {
   "cert-soc": credential("SOC Analyst — Blue Team", ["SOC", "Incident Response", "Monitoring"]),
   "cert-founder": credential("Founder Certificate", ["Entrepreneurship", "Product", "Venture"], "ALX Ventures"),
   "cert-cloud": credential("Cloud & DevOps Fundamentals", ["Docker", "CI/CD", "Cloud"]),
+  mcphantom: { kind: "project", title: "MCPhantom", tags: ["MCP Gateway", "Prompt Injection", "Provenance"], motif: McPhantomMotif },
 };
 
 export const Poster: React.FC<{ id: string }> = ({ id }) => {

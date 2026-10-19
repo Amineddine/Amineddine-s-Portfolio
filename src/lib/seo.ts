@@ -9,6 +9,7 @@
 // work. Every project has a stable @id anchored on its /title/[id] page.
 // ───────────────────────────────────────────────────────────────────────────
 import type { CatalogItem } from "@/lib/types";
+import type { Post } from "@/lib/blog";
 
 /** Canonical production origin, no trailing slash. Overridable per-environment. */
 export const SITE_URL = (
@@ -220,5 +221,41 @@ export function titlePageSchema(item: CatalogItem) {
         { "@type": "ListItem", position: 3, name: item.title, item: abs(path) },
       ],
     },
+  };
+}
+
+/** The /blog index: a Blog whose posts are BlogPosting nodes. */
+export function blogSchema(posts: Post[]) {
+  return {
+    "@type": "Blog",
+    "@id": `${SITE_URL}/blog#blog`,
+    url: abs("/blog"),
+    name: `${PERSON.name} — Blog`,
+    inLanguage: "en",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    author: { "@id": `${SITE_URL}/#person` },
+    blogPost: posts.map((post) => ({ "@id": `${abs(`/blog/${post.slug}`)}#article` })),
+  };
+}
+
+/** One article. `about` links it to the catalog title it covers. */
+export function blogPostingSchema(post: Post, project?: CatalogItem) {
+  const url = abs(`/blog/${post.slug}`);
+  return {
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    url,
+    mainEntityOfPage: post.canonical,
+    headline: post.title,
+    description: post.description,
+    image: abs(post.ogImage),
+    datePublished: `${post.date}T00:00:00Z`,
+    dateModified: `${post.updated ?? post.date}T00:00:00Z`,
+    keywords: post.tags.join(", "),
+    inLanguage: "en",
+    isPartOf: { "@id": `${SITE_URL}/blog#blog` },
+    author: { "@id": `${SITE_URL}/#person` },
+    publisher: { "@id": `${SITE_URL}/#person` },
+    ...(project ? { about: { "@id": projectId(project) } } : {}),
   };
 }

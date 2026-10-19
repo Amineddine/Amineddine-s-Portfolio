@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { usePersona } from "@/context/PersonaContext";
+import { usePosts } from "@/context/PostsContext";
 import { catalogById, rowsFor } from "@/data/catalog";
 import { personaText } from "@/data/i18n";
 import type { CatalogItem, Persona } from "@/lib/types";
 import NetflixNav from "./NetflixNav";
 import Billboard from "./Billboard";
 import ContentRow from "./ContentRow";
+import PostCard from "./PostCard";
 import ContactFooter from "./ContactFooter";
 import DetailModal from "./DetailModal";
 import BrowseSkeleton from "./BrowseSkeleton";
@@ -22,6 +24,7 @@ export default function Browse({
   initialItemId?: string;
 }) {
   const { persona: active, setPersona, locale, openItem } = usePersona();
+  const posts = usePosts();
   const [ready, setReady] = useState(false);
 
   // the route param is canonical — sync it into shared state
@@ -51,6 +54,17 @@ export default function Browse({
         <Billboard />
         <div className="relative z-10 -mt-[3vh] bg-[var(--nf-bg)] pt-[3vh] space-y-1 pb-10 md:-mt-[5vh] md:pt-[5vh]">
           {rowsFor(lens).map((row) => {
+            // the blog row only exists once something is published
+            if (row.key === "blog") {
+              if (posts.length === 0) return null;
+              return (
+                <ContentRow key={row.key} id={`row-${row.key}`} title={rowTitles[row.key]}>
+                  {posts.map((post) => (
+                    <PostCard key={post.slug} post={post} />
+                  ))}
+                </ContentRow>
+              );
+            }
             const items = row.itemIds
               .map((id) => catalogById[id])
               .filter(Boolean) as CatalogItem[];

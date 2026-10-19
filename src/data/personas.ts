@@ -32,8 +32,9 @@ export const personas: Record<Persona, PersonaDef> = {
       skills: "Skills Employers Want",
       experience: "Track Record",
       certifications: "Credentials",
+      blog: "Writing & Research",
     },
-    rowOrder: ["new", "topPicks", "top10", "web", "morocco", "ai", "security", "experience", "certifications", "skills", "building"],
+    rowOrder: ["new", "topPicks", "top10", "web", "morocco", "ai", "security", "blog", "experience", "certifications", "skills", "building"],
   },
   developer: {
     id: "developer",
@@ -58,8 +59,9 @@ export const personas: Record<Persona, PersonaDef> = {
       skills: "Skills & Tech Stack",
       experience: "Engineering Challenges",
       certifications: "Certs & Training",
+      blog: "Engineering Write-ups",
     },
-    rowOrder: ["new", "top10", "security", "ai", "web", "building", "skills", "experience", "morocco", "topPicks", "certifications"],
+    rowOrder: ["new", "top10", "blog", "security", "ai", "web", "building", "skills", "experience", "morocco", "topPicks", "certifications"],
   },
   curious: {
     id: "curious",
@@ -84,8 +86,9 @@ export const personas: Record<Persona, PersonaDef> = {
       skills: "Things I'm Good At",
       experience: "The Story So Far",
       certifications: "Badges I Earned",
+      blog: "Stories Behind the Builds",
     },
-    rowOrder: ["topPicks", "new", "morocco", "web", "ai", "top10", "security", "experience", "building", "skills", "certifications"],
+    rowOrder: ["topPicks", "new", "morocco", "web", "ai", "blog", "top10", "security", "experience", "building", "skills", "certifications"],
   },
 };
 

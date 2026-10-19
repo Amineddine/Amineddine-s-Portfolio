@@ -4,7 +4,7 @@
 //   node scripts/optimize-images.mjs
 //
 // Add new screenshots to RENAMES (or name them kebab-case already) and re-run.
-// Favicons and og-image are intentionally left alone — they need PNG/JPG.
+// Favicons and og-* social cards are intentionally left alone — they need PNG/JPG.
 import { readdir, unlink } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
@@ -33,7 +33,7 @@ const RENAMES = {
   "the-seven-saints-preview.png": "the-seven-saints",
 };
 
-const SKIP = new Set(["og-image.png", "og-image.jpg"]);
+const SKIP = /^og-[a-z0-9-]+\.(png|jpe?g)$/i;
 
 function kebab(name) {
   return name
@@ -44,7 +44,7 @@ function kebab(name) {
 }
 
 const files = (await readdir(PUBLIC)).filter(
-  (f) => /\.(png|jpe?g)$/i.test(f) && !SKIP.has(f),
+  (f) => /\.(png|jpe?g)$/i.test(f) && !SKIP.test(f),
 );
 
 for (const file of files) {

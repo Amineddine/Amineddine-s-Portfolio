@@ -83,6 +83,17 @@ export function ExternalIcon(props: IconProps) {
   );
 }
 
+export function ExpandIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M15 4h5v5" />
+      <path d="M9 20H4v-5" />
+      <path d="M20 4l-6 6" />
+      <path d="M4 20l6-6" />
+    </svg>
+  );
+}
+
 export function GithubIcon(props: IconProps) {
   return (
     <svg {...base(props)} fill="currentColor" stroke="none">
