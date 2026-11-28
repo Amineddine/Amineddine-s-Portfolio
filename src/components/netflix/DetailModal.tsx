@@ -6,9 +6,11 @@ import { useCallback, useEffect, useRef } from "react";
 import { usePersona } from "@/context/PersonaContext";
 import { usePostFor } from "@/context/PostsContext";
 import { catalogById, getItem, isNewRelease, relatedTo } from "@/data/catalog";
+import { FR_TITLE_IDS } from "@/data/fr-titles";
 import { itemCopy, t, type Locale } from "@/data/i18n";
 import type { CatalogItem, LinkKind, Persona } from "@/lib/types";
 import PlaceholderArt, { Picture } from "./PlaceholderArt";
+import PreviewVideo from "./PreviewVideo";
 import {
   PlayIcon,
   PlusIcon,
@@ -28,7 +30,17 @@ const linkMeta: Record<LinkKind, { label: string }> = {
   cv: { label: "Download CV" },
 };
 
-const TITLE_PATH = /^\/title\/([^/]+)\/?$/;
+const TITLE_PATH = /^(?:\/fr)?\/title\/([^/]+)\/?$/;
+
+/** French pages keep French title URLs where a French title page exists. */
+function titlePath(id: string): string {
+  const fr = window.location.pathname === "/fr" || window.location.pathname.startsWith("/fr/");
+  return fr && FR_TITLE_IDS.includes(id) ? `/fr/title/${id}` : `/title/${id}`;
+}
+
+function closedPath(persona: string | null): string {
+  return window.location.pathname.startsWith("/fr/") ? "/fr" : `/browse/${persona ?? "developer"}`;
+}
 
 export default function DetailModal() {
   const { activeItemId, openItem, closeItem: clearItem, persona, locale } = usePersona();
@@ -41,20 +53,19 @@ export default function DetailModal() {
     if (!item) return;
     const onTitle = TITLE_PATH.test(window.location.pathname);
     if (item.type === "project") {
-      const target = `/title/${item.id}`;
+      const target = titlePath(item.id);
       if (window.location.pathname === target) return;
       if (onTitle) window.history.replaceState(window.history.state, "", target);
       else window.history.pushState({ ...window.history.state, azTitle: true }, "", target);
     } else if (onTitle) {
-      window.history.replaceState(window.history.state, "", `/browse/${persona ?? "developer"}`);
+      window.history.replaceState(window.history.state, "", closedPath(persona));
     }
   }, [item, persona]);
 
   const closeItem = useCallback(() => {
     if (TITLE_PATH.test(window.location.pathname)) {
       if (window.history.state?.azTitle) window.history.back();
-      else
-        window.history.replaceState(window.history.state, "", `/browse/${persona ?? "developer"}`);
+      else window.history.replaceState(window.history.state, "", closedPath(persona));
     }
     clearItem();
   }, [clearItem, persona]);
@@ -179,6 +190,8 @@ function ModalBody({
             <source src={item.video} type="video/mp4" />
           </video>
         )}
+        {/* captured site: its scroll-through trailer plays while the title is open */}
+        {!item.video && item.preview && <PreviewVideo preview={item.preview} active />}
         <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-transparent to-transparent" />
         <button
           type="button"
@@ -350,6 +363,36 @@ function ModalBody({
         </section>
       )}
 
+      {/* the live site on a phone (captured with the trailer) */}
+      {item.preview?.mobile && (
+        <section className="px-5 pb-8 md:px-10" aria-labelledby="phone-heading">
+          <h3 id="phone-heading" className="mb-4 text-xl font-semibold text-white">
+            {strings.onPhone}
+          </h3>
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <div className="h-[26rem] w-[13.5rem] shrink-0 overflow-hidden rounded-[1.6rem] border-[6px] border-[#2a2a2a] bg-black shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
+              <div className="h-full overflow-y-auto overscroll-contain [scrollbar-width:none]" data-lenis-prevent>
+                <picture>
+                  <source type="image/avif" srcSet={item.preview.mobile.replace(/\.webp$/, ".avif")} />
+                  <img
+                    src={item.preview.mobile}
+                    width={item.preview.mobileWidth}
+                    height={item.preview.mobileHeight}
+                    alt={`${item.title} website on a phone — full mobile page`}
+                    loading="lazy"
+                    decoding="async"
+                    className="block h-auto w-full"
+                  />
+                </picture>
+              </div>
+            </div>
+            <p className="max-w-xs text-sm leading-relaxed text-white/70">
+              {strings.onPhoneNote(item.preview.capturedAt)}
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* deliverables (one title, several shipped pieces) */}
       {item.deliverables && item.deliverables.length > 0 && (
         <section className="px-5 pb-8 md:px-10" aria-labelledby="deliverables-heading">
@@ -425,12 +468,7 @@ function ModalBody({
           <h3 className="mb-4 text-xl font-semibold text-white">{strings.moreLikeThis}</h3>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {related.map((rel) => (
-              <button
-                key={rel.id}
-                type="button"
-                onClick={() => onOpenOther(rel.id)}
-                className="group overflow-hidden rounded-md bg-[#2a2a2a] text-left transition hover:ring-2 hover:ring-white/30"
-              >
+              <RelatedLink key={rel.id} item={rel} onOpen={onOpenOther}>
                 <div className="aspect-video w-full">
                   <PlaceholderArt item={rel} variant="thumb" />
                 </div>
@@ -447,12 +485,49 @@ function ModalBody({
                     {itemCopy(rel, persona, locale).blurb}
                   </p>
                 </div>
-              </button>
+              </RelatedLink>
             ))}
           </div>
         </div>
       )}
     </>
+  );
+}
+
+/**
+ * A "More Like This" tile. Projects are real links to their /title page (so the
+ * related-work graph is crawlable) that open in place on a normal click.
+ */
+function RelatedLink({
+  item,
+  onOpen,
+  children,
+}: {
+  item: CatalogItem;
+  onOpen: (id: string) => void;
+  children: React.ReactNode;
+}) {
+  const className =
+    "group overflow-hidden rounded-md bg-[#2a2a2a] text-left transition hover:ring-2 hover:ring-white/30";
+  if (item.type !== "project") {
+    return (
+      <button type="button" onClick={() => onOpen(item.id)} className={className}>
+        {children}
+      </button>
+    );
+  }
+  return (
+    <a
+      href={`/title/${item.id}`}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        onOpen(item.id);
+      }}
+      className={`block ${className}`}
+    >
+      {children}
+    </a>
   );
 }
 

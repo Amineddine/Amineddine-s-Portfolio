@@ -1,0 +1,255 @@
+{
+  "automate": {
+    "url": "https://www.automate.ma/",
+    "capturedAt": "2026-11-27",
+    "pageHeight": 8015,
+    "duration": 11.7,
+    "fps": 47,
+    "webm": "/previews/automate.2cf25cd4.webm",
+    "mp4": "/previews/automate.7f85fb47.mp4",
+    "bytes": {
+      "webm": 861889,
+      "mp4": 876814
+    },
+    "poster": "/previews/automate-poster.bf3605dd.webp",
+    "og": "/previews/og-automate.f3c5e492.jpg",
+    "mobile": "/previews/automate-mobile.be7614c9.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 15675
+  },
+  "idol-trans": {
+    "url": "https://idol-trans.com/",
+    "capturedAt": "2026-11-27",
+    "pageHeight": 14388,
+    "duration": 19.9,
+    "fps": 37,
+    "webm": "/previews/idol-trans.0c0ba476.webm",
+    "mp4": "/previews/idol-trans.69cd7c4a.mp4",
+    "bytes": {
+      "webm": 1187867,
+      "mp4": 1683487
+    },
+    "poster": "/previews/idol-trans-poster.5d0d4be1.webp",
+    "og": "/previews/og-idol-trans.80839385.jpg",
+    "mobile": "/previews/idol-trans-mobile.98e969bf.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 16000
+  },
+  "izil-morocco": {
+    "url": "https://izil-morocco.vercel.app/",
+    "capturedAt": "2026-11-27",
+    "pageHeight": 7095,
+    "duration": 10.8,
+    "fps": 36,
+    "webm": "/previews/izil-morocco.51765c08.webm",
+    "mp4": "/previews/izil-morocco.838b8193.mp4",
+    "bytes": {
+      "webm": 857816,
+      "mp4": 1001883
+    },
+    "poster": "/previews/izil-morocco-poster.ef196989.webp",
+    "og": "/previews/og-izil-morocco.59bb07b7.jpg",
+    "mobile": "/previews/izil-morocco-mobile.060ad689.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 13128
+  },
+  "mahal-productions": {
+    "url": "https://www.mahalfilms-productions.com/",
+    "capturedAt": "2026-11-27",
+    "pageHeight": 5298,
+    "duration": 9,
+    "fps": 32,
+    "webm": "/previews/mahal-productions.2ef46f9b.webm",
+    "mp4": "/previews/mahal-productions.18ad9aa8.mp4",
+    "bytes": {
+      "webm": 625032,
+      "mp4": 650779
+    },
+    "poster": "/previews/mahal-productions-poster.751c2f9d.webp",
+    "og": "/previews/og-mahal-productions.e7c02755.jpg",
+    "mobile": "/previews/mahal-productions-mobile.0f60a76c.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 6766
+  },
+  "moroccan-mirage": {
+    "url": "https://www.moroccanmirage.com/",
+    "capturedAt": "2026-11-27",
+    "pageHeight": 11787,
+    "duration": 17.3,
+    "fps": 33,
+    "webm": "/previews/moroccan-mirage.36eac305.webm",
+    "mp4": "/previews/moroccan-mirage.69246d2c.mp4",
+    "bytes": {
+      "webm": 1019956,
+      "mp4": 1217085
+    },
+    "poster": "/previews/moroccan-mirage-poster.313d3632.webp",
+    "og": "/previews/og-moroccan-mirage.aa263a31.jpg",
+    "mobile": "/previews/moroccan-mirage-mobile.8fa6409b.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 16000
+  },
+  "morocco-transit": {
+    "url": "https://moroccotransit.vercel.app/en",
+    "capturedAt": "2026-11-27",
+    "pageHeight": 16356,
+    "duration": 19.8,
+    "fps": 32,
+    "webm": "/previews/morocco-transit.4ed785b9.webm",
+    "mp4": "/previews/morocco-transit.b52be9ae.mp4",
+    "bytes": {
+      "webm": 1204951,
+      "mp4": 1557683
+    },
+    "poster": "/previews/morocco-transit-poster.8ba13f53.webp",
+    "og": "/previews/og-morocco-transit.cb221078.jpg",
+    "mobile": "/previews/morocco-transit-mobile.662889c8.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 16000
+  },
+  "morocco-travel-4x4": {
+    "url": "https://moroccotravel4x4.com/",
+    "capturedAt": "2026-11-27",
+    "pageHeight": 13813,
+    "duration": 19.8,
+    "fps": 37,
+    "webm": "/previews/morocco-travel-4x4.3c0eb1ba.webm",
+    "mp4": "/previews/morocco-travel-4x4.f5726857.mp4",
+    "bytes": {
+      "webm": 1168414,
+      "mp4": 1525122
+    },
+    "poster": "/previews/morocco-travel-4x4-poster.56809597.webp",
+    "og": "/previews/og-morocco-travel-4x4.ac54c082.jpg",
+    "mobile": "/previews/morocco-travel-4x4-mobile.2f18fee9.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 16000
+  },
+  "palais-andara": {
+    "url": "https://palais-andara-excursions.vercel.app/",
+    "capturedAt": "2026-11-27",
+    "pageHeight": 3874,
+    "duration": 6.3,
+    "fps": 53,
+    "webm": "/previews/palais-andara.0f99891f.webm",
+    "mp4": "/previews/palais-andara.dfc7ece1.mp4",
+    "bytes": {
+      "webm": 566998,
+      "mp4": 528436
+    },
+    "poster": "/previews/palais-andara-poster.216b3a5a.webp",
+    "og": "/previews/og-palais-andara.be93d30d.jpg",
+    "mobile": "/previews/palais-andara-mobile.0943525f.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 8131
+  },
+  "palais-andara-menu": {
+    "url": "https://andara-menu.vercel.app/",
+    "capturedAt": "2026-11-27",
+    "pageHeight": 959,
+    "deliverableOf": "palais-andara",
+    "duration": 3.9,
+    "fps": 62,
+    "webm": "/previews/palais-andara-menu.f4a8a796.webm",
+    "mp4": "/previews/palais-andara-menu.8a576292.mp4",
+    "bytes": {
+      "webm": 106745,
+      "mp4": 60384
+    },
+    "poster": "/previews/palais-andara-menu-poster.aac0764d.webp",
+    "og": "/previews/og-palais-andara-menu.adcfaad2.jpg",
+    "mobile": "/previews/palais-andara-menu-mobile.d66ffd8e.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 1125
+  },
+  "riad-jabador": {
+    "url": "https://www.riadjabador.com/",
+    "capturedAt": "2026-11-27",
+    "pageHeight": 7385,
+    "duration": 11.7,
+    "fps": 45,
+    "webm": "/previews/riad-jabador.f532964d.webm",
+    "mp4": "/previews/riad-jabador.52d8be08.mp4",
+    "bytes": {
+      "webm": 1105229,
+      "mp4": 1302421
+    },
+    "poster": "/previews/riad-jabador-poster.12d1fee2.webp",
+    "og": "/previews/og-riad-jabador.1652ab1b.jpg",
+    "mobile": "/previews/riad-jabador-mobile.ba38a8ea.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 11973
+  },
+  "tawada-desert-camp": {
+    "url": "https://www.tawadadesertcamp.com/",
+    "capturedAt": "2026-11-27",
+    "pageHeight": 12237,
+    "duration": 18,
+    "fps": 46,
+    "webm": "/previews/tawada-desert-camp.a2ce1673.webm",
+    "mp4": "/previews/tawada-desert-camp.0ce72dc2.mp4",
+    "bytes": {
+      "webm": 1069938,
+      "mp4": 1370994
+    },
+    "poster": "/previews/tawada-desert-camp-poster.19c26a70.webp",
+    "og": "/previews/og-tawada-desert-camp.6ff8d983.jpg",
+    "mobile": "/previews/tawada-desert-camp-mobile.a7c57b9a.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 16000
+  },
+  "the-seven-saints": {
+    "url": "https://ornate-marigold-5e0674.netlify.app/",
+    "capturedAt": "2026-11-27",
+    "pageHeight": 7800,
+    "duration": 13,
+    "fps": 18,
+    "webm": "/previews/the-seven-saints.cd12844d.webm",
+    "mp4": "/previews/the-seven-saints.32fa6763.mp4",
+    "bytes": {
+      "webm": 983317,
+      "mp4": 1022936
+    },
+    "poster": "/previews/the-seven-saints-poster.70bfd5cb.webp",
+    "og": "/previews/og-the-seven-saints.d2d3a8c2.jpg",
+    "mobile": "/previews/the-seven-saints-mobile.1b4e64f0.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 11373
+  },
+  "visitare-il-marocco": {
+    "url": "https://www.visitareilmarocco.com/",
+    "capturedAt": "2026-11-28",
+    "pageHeight": 11607,
+    "duration": 17.1,
+    "fps": 31,
+    "webm": "/previews/visitare-il-marocco.e98fd6c8.webm",
+    "mp4": "/previews/visitare-il-marocco.22a38eda.mp4",
+    "bytes": {
+      "webm": 1219139,
+      "mp4": 1583947
+    },
+    "poster": "/previews/visitare-il-marocco-poster.fa73419b.webp",
+    "og": "/previews/og-visitare-il-marocco.45465f0d.jpg",
+    "mobile": "/previews/visitare-il-marocco-mobile.6765a69f.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 16000
+  },
+  "weframe-media": {
+    "url": "https://www.weframemedia.com/",
+    "capturedAt": "2026-11-27",
+    "pageHeight": 6431,
+    "duration": 10.4,
+    "fps": 21,
+    "webm": "/previews/weframe-media.e18c1692.webm",
+    "mp4": "/previews/weframe-media.1161e9cd.mp4",
+    "bytes": {
+      "webm": 994866,
+      "mp4": 1189494
+    },
+    "poster": "/previews/weframe-media-poster.75afd82d.webp",
+    "og": "/previews/og-weframe-media.523ac402.jpg",
+    "mobile": "/previews/weframe-media-mobile.34373d9c.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 9464
+  }
+}

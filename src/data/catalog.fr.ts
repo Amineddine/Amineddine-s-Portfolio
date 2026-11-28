@@ -79,23 +79,23 @@ export const catalogFr: Record<string, Partial<Record<Persona, FrCopy>>> = {
     recruiter: {
       blurb:
         "Le site signature d'un groupe qui exploite dix riads de prestige dans la médina de Marrakech — SPA, hammam et terrasses sur les toits réunis dans une seule collection. Il présente le portefeuille comme une marque de luxe unique et oriente les voyageurs vers la réservation.",
-      cta: "Voir le site",
+      cta: "Demander une présentation",
     },
     developer: {
       blurb:
         "Next.js + React + TypeScript, pensé en français. Typographie éditoriale sur des images de patios, une identité visuelle commune aux dix propriétés, et un rythme de navigation calme façon galerie qui laisse respirer chaque riad sans fragmenter la marque.",
-      cta: "Voir le site",
+      cta: "Demander une présentation",
     },
     curious: {
       blurb:
         "Un site pour un groupe qui gère dix riads magnifiques dans la vieille médina de Marrakech, tous sous une même enseigne — piscines, hammams, terrasses. Je voulais que ça ressemble à une seule belle collection, pas à dix hôtels séparés.",
-      cta: "Y jeter un œil",
+      cta: "M'en parler",
     },
   },
   "visitare-il-marocco": {
     recruiter: {
       blurb:
-        "Un site en italien pour une agence de tourisme visant les voyageurs italiens — « Il Marocco, raccontato da chi lo ama ». Il met en avant des circuits guidés et des voyages sur mesure à travers le Maroc et dirige les visiteurs intéressés directement vers WhatsApp.",
+        "Un site en italien pour une agence de tourisme visant les voyageurs italiens — « Viaggi privati in Marocco, disegnati uno per uno ». Il met en avant des circuits guidés et des voyages sur mesure à travers le Maroc et dirige les visiteurs intéressés directement vers WhatsApp.",
       cta: "Voir le site",
     },
     developer: {
@@ -670,6 +670,40 @@ export const catalogFr: Record<string, Partial<Record<Persona, FrCopy>>> = {
       cta: "Y jeter un œil",
     },
   },
+  "idol-trans": {
+    recruiter: {
+      blurb:
+        "Le passage d'un simple site HTML à un site premium pour IDOL TRANS, une société marocaine de transport touristique : circuits privés en Toyota Land Cruiser, excursions à la journée, transferts aéroport et trajets privés partout dans le pays. 22 circuits et 10 excursions au départ de quatre villes, en anglais, français et espagnol, avec un formulaire de devis qui rédige le message WhatsApp à la place du voyageur.",
+      cta: "Voir le site",
+    },
+    developer: {
+      blurb:
+        "Astro avec défilement fluide Lenis. La page d'accueil est un road trip : le scroll fait tourner un compteur kilométrique et une étiquette « prochain arrêt », de Marrakech à Merzouga par le Tizi n'Tichka. Survolez ou touchez un circuit et son itinéraire se trace sur la carte ; un sélecteur Départ/Arrivée planifie n'importe quel transfert. EN/FR/ES avec hreflang, et un devis qui compose le message WhatsApp, avec repli par e-mail.",
+      cta: "Voir le site",
+    },
+    curious: {
+      blurb:
+        "Une société qui fait visiter le Maroc en grands Land Cruiser, ou qui vient simplement vous chercher à l'aéroport. Faites défiler la page d'accueil et vous voilà sur la route : un compteur égrène les kilomètres de Marrakech au Sahara. Choisissez un circuit et son trajet se dessine sur la carte. En anglais, français ou espagnol.",
+      cta: "Y jeter un œil",
+    },
+  },
+  "morocco-travel-4x4": {
+    recruiter: {
+      blurb:
+        "Une refonte complète pour Morocco Travel 4×4, un tour-opérateur de circuits privés en 4×4 à travers le Sahara, l'Atlas et les villes impériales. 23 circuits, une page par ville de départ et un planificateur qui filtre le catalogue selon le voyage souhaité avant la demande de devis gratuite. En anglais et en espagnol, avec WhatsApp à portée de pouce.",
+      cta: "Voir le site",
+    },
+    developer: {
+      blurb:
+        "Astro, généré en statique sur Vercel. Le hero trace à l'échelle un vrai itinéraire de 10 jours sur la carte du Maroc, avec le jour, les kilomètres et l'étape en direct. 23 pages de circuits, six pages de villes de départ, un journal et une FAQ ; un planificateur pas à pas qui filtre les circuits, puis un formulaire de devis détaillé. EN/ES avec hreflang, données structurées TravelAgency et polices variables auto-hébergées.",
+      cta: "Voir le site",
+    },
+    curious: {
+      blurb:
+        "Une agence qui fait découvrir le Maroc en 4×4 : désert, montagnes, villes anciennes. La page d'accueil trace un de leurs vrais circuits de 10 jours sur la carte et compte les kilomètres au fil du trajet. Dites au planificateur combien de jours vous avez et ce que vous aimez, il vous montre les voyages qui vous correspondent.",
+      cta: "Y jeter un œil",
+    },
+  },
   "riad-jabador": {
     recruiter: {
       blurb:
@@ -742,17 +776,17 @@ export const catalogFr: Record<string, Partial<Record<Persona, FrCopy>>> = {
     recruiter: {
       blurb:
         "Le site du Groupe Scolaire Badry, école privée trilingue à Casablanca (arabe, français, anglais), de la maternelle au collège, sur la voie du Baccalauréat International. Éditorial et rassurant, avec un parcours d'inscription clair et un contact WhatsApp pour les parents.",
-      cta: "Voir le site",
+      cta: "Demander une présentation",
     },
     developer: {
       blurb:
         "Un design éditorial à empattements qui rend un site scolaire calme et crédible. Les pages suivent les vraies questions des parents — niveaux de la maternelle au collège, programme trilingue, parcours IB — avec l'inscription et WhatsApp comme deux voies de conversion.",
-      cta: "Voir le site",
+      cta: "Demander une présentation",
     },
     curious: {
       blurb:
         "Un site pour une école de Casablanca où les enfants apprennent en arabe, en français et en anglais, de la maternelle au collège. Les parents peuvent lancer l'inscription en ligne ou juste envoyer un WhatsApp.",
-      cta: "Y jeter un œil",
+      cta: "M'en parler",
     },
   },
   "wfm-management": {

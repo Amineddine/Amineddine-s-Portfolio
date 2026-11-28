@@ -27,10 +27,10 @@ const certs = catalog.filter((i) => i.type === "certification");
 
 const PROFILE_H1: Record<Persona, string> = {
   recruiter:
-    "Hire Amineddine Znin — Freelance Software Developer, Cybersecurity & AI-Automation Builder (Morocco)",
+    "Hire Amineddine Znin — Web, Cybersecurity & AI-Automation Engineer in Marrakech, Morocco",
   developer:
-    "Amineddine Znin for Engineers — Full-Stack Web, Detection Engineering and AI Automation",
-  curious: "Get to Know Amineddine Znin — the Plain-Language Story Behind the Work",
+    "Amineddine Znin — Next.js & TypeScript Developer in Morocco: Full-Stack Web, Detection Engineering, AI Automation",
+  curious: "Get to Know Amineddine Znin — a Web Developer in Marrakech, in Plain Language",
 };
 
 function itemUrl(item: CatalogItem): string | undefined {
@@ -168,13 +168,13 @@ function HomeNarration() {
 
   return (
     <>
-      <h1>Amineddine Znin — Software Developer, Cybersecurity &amp; AI-Automation Builder</h1>
+      <h1>Amineddine Znin — Web Developer in Marrakech, Morocco: Next.js, Cybersecurity &amp; AI Automation</h1>
       <p>{PERSON_DESCRIPTION}</p>
 
       <h2>Who is Amineddine Znin?</h2>
       <p>
         Amineddine Znin is a software developer, freelancer and cybersecurity builder based in{" "}
-        {PERSON.country}, available for work with clients worldwide. He combines front-end craft,
+        {PERSON.city}, {PERSON.country}, available for work with clients worldwide. He combines front-end craft,
         full-stack engineering, AI automation and a detection-engineering mindset, and cares about
         polish, maintainability and security-aware defaults in everything he ships.
       </p>
@@ -196,6 +196,21 @@ function HomeNarration() {
         </section>
       ))}
 
+      <h2>Websites for Moroccan businesses</h2>
+      <ul>
+        <li>
+          <Link href="/websites-for-riads-and-hotels">Websites for riads, hotels &amp; desert camps</Link>
+        </li>
+        <li>
+          <Link href="/websites-for-tour-operators">Websites for tour operators &amp; travel agencies</Link>
+        </li>
+        <li>
+          <Link href="/fr" hrefLang="fr">
+            Développeur web à Marrakech — création de sites web au Maroc
+          </Link>
+        </li>
+      </ul>
+
       <h2>What certifications does Amineddine Znin hold?</h2>
       <ul>
         {certs.map((cert) => (
@@ -208,7 +223,7 @@ function HomeNarration() {
 
       <h2>Where is Amineddine Znin based and how can you contact him?</h2>
       <p>
-        Amineddine is based in {PERSON.country} and works with clients globally. You can reach him
+        Amineddine is based in {PERSON.city}, {PERSON.country}, and works with clients globally. You can reach him
         by email at <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>, on{" "}
         <a href={PERSON.github} target="_blank" rel="noopener noreferrer">
           GitHub

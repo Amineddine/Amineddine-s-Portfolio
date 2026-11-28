@@ -1,5 +1,6 @@
 import type { CatalogItem } from "@/lib/types";
 import { IMAGE_SIZES, imageSources } from "@/lib/media";
+import { PREVIEW_ALT } from "@/data/alt";
 
 type Variant = "thumb" | "banner" | "tile";
 
@@ -186,7 +187,7 @@ export default function PlaceholderArt({
         src={src}
         variant={variant}
         priority={priority}
-        alt={`${item.title}${item.role ? ` — ${item.role}` : ""}`}
+        alt={PREVIEW_ALT[item.id] ?? `${item.title}${item.role ? ` — ${item.role}` : ""}`}
         className={`h-full w-full object-cover ${className}`}
       />
     );

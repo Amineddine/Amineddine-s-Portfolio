@@ -7,6 +7,7 @@ import { usePersona } from "@/context/PersonaContext";
 import { itemCopy, t } from "@/data/i18n";
 import type { CatalogItem } from "@/lib/types";
 import PlaceholderArt from "./PlaceholderArt";
+import PreviewVideo from "./PreviewVideo";
 import {
   PlayIcon,
   PlusIcon,
@@ -25,6 +26,8 @@ export default function TitleCard({ item, rank }: { item: CatalogItem; rank?: nu
   const [rect, setRect] = useState<DOMRect | null>(null);
   const [mounted, setMounted] = useState(false);
   const [hoverCapable, setHoverCapable] = useState(false);
+  // keyboard focus plays the trailer inside the card itself
+  const [focused, setFocused] = useState(false);
 
   useEffect(() => {
     // portal mount-gate + media-query read (external systems), once on mount
@@ -83,6 +86,8 @@ export default function TitleCard({ item, rank }: { item: CatalogItem; rank?: nu
         type="button"
         onMouseEnter={handleEnter}
         onMouseLeave={handleLeave}
+        onFocus={(e) => setFocused(e.currentTarget.matches(":focus-visible"))}
+        onBlur={() => setFocused(false)}
         onClick={() => openItem(item.id)}
         className="group relative shrink-0 overflow-hidden rounded-md bg-nf-card outline-none"
         style={{ width: CARD_W }}
@@ -92,8 +97,9 @@ export default function TitleCard({ item, rank }: { item: CatalogItem; rank?: nu
           {item.title}
           {isPrivate ? ` — ${item.maturity}` : ""}
         </span>
-        <div className="aspect-video w-full" aria-hidden>
+        <div className="relative aspect-video w-full" aria-hidden>
           <PlaceholderArt item={item} variant="thumb" />
+          {item.preview && <PreviewVideo preview={item.preview} active={focused} />}
         </div>
 
         {isPrivate && (
@@ -139,10 +145,11 @@ export default function TitleCard({ item, rank }: { item: CatalogItem; rank?: nu
                       closePreview();
                       openItem(item.id);
                     }}
-                    className="preview-pan relative block aspect-video w-full overflow-hidden"
+                    className={`${item.preview ? "" : "preview-pan "}relative block aspect-video w-full overflow-hidden`}
                     aria-label={`${item.title} — ${strings.episodes}`}
                   >
                     <PlaceholderArt item={item} variant="thumb" />
+                    {item.preview && <PreviewVideo preview={item.preview} active />}
                   </button>
 
                   <div className="space-y-2.5 p-3">

@@ -2,7 +2,22 @@
 
 import { usePersona } from "@/context/PersonaContext";
 import { t } from "@/data/i18n";
+import Link from "next/link";
 import { GithubIcon, ExternalIcon } from "./icons";
+
+/** Sitewide links to the service pages (crawlable, and useful for clients). */
+const serviceLinks = {
+  en: [
+    { label: "Websites for riads & hotels", href: "/websites-for-riads-and-hotels" },
+    { label: "Websites for tour operators", href: "/websites-for-tour-operators" },
+    { label: "Développeur web à Marrakech (FR)", href: "/fr", lang: "fr" },
+  ],
+  fr: [
+    { label: "Création de site web pour riad et hôtel", href: "/fr/creation-site-web-riad-hotel" },
+    { label: "Site web pour agence de voyage", href: "/fr/site-web-agence-de-voyage" },
+    { label: "Développeur web à Marrakech", href: "/fr" },
+  ],
+} as const;
 
 const contactLinks = [
   { label: "Email", value: "amineeddine006@gmail.com", href: "mailto:amineeddine006@gmail.com" },
@@ -72,7 +87,23 @@ export default function ContactFooter() {
         </div>
       </div>
 
-      <div className="mx-auto mt-12 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row">
+      <nav
+        aria-label="Services"
+        className="mx-auto mt-12 flex max-w-6xl flex-wrap gap-x-6 gap-y-2 text-sm"
+      >
+        {serviceLinks[locale].map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            hrefLang={"lang" in link ? link.lang : undefined}
+            className="text-white/70 underline-offset-4 transition hover:text-white hover:underline"
+          >
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+
+      <div className="mx-auto mt-6 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row">
         <span>© {new Date().getFullYear()} Amineddine Znin. {c.footerNote}</span>
         <span>{c.footerRole}</span>
       </div>

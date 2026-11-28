@@ -8,9 +8,9 @@ import { OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Amineddine Znin — Now Streaming",
+  title: "Amineddine Znin — Web Developer in Marrakech, Morocco",
   description:
-    "The portfolio of Amineddine Znin, a Morocco-based software developer and cybersecurity builder — retold for whoever's watching. Pick a profile: Recruiter, Developer, or Curious.",
+    "Freelance web developer in Marrakech, Morocco: Next.js websites for riads, hotels and tour operators, plus cybersecurity and AI-automation work.",
   keywords: [
     "Amineddine Znin",
     "software developer Morocco",

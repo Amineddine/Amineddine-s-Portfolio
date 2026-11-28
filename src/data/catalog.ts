@@ -1,6 +1,7 @@
 import type { CatalogItem, Persona, RowConfig } from "@/lib/types";
 import { personas } from "./personas";
 import { MEDIA } from "./media";
+import { PREVIEWS } from "./previews";
 
 const GITHUB = "https://github.com/Amineddine";
 const EMAIL = "mailto:amineeddine006@gmail.com";
@@ -12,7 +13,7 @@ const LINKEDIN = "https://www.linkedin.com/in/amineddine-znin-z999";
 // The UI never branches on persona for *which* items to show — only for *how*
 // each item is narrated and (per `personas.ts` rowOrder) the ORDER of rows.
 // ───────────────────────────────────────────────────────────────────────────
-export const catalog: CatalogItem[] = [
+const entries: CatalogItem[] = [
   // ── The bio / billboard title ─────────────────────────────────────────────
   {
     id: "about-amineddine",
@@ -161,7 +162,7 @@ export const catalog: CatalogItem[] = [
     category: "web",
     year: "2025",
     featured: true,
-    maturity: "Live",
+    maturity: "Delivered",
     tags: ["Luxury Hospitality", "Riads", "Marrakech", "Collection"],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     role: "Website development & front-end implementation",
@@ -169,22 +170,22 @@ export const catalog: CatalogItem[] = [
     accent: ["#3f8f6d", "#13352a"],
     image: "/gogestion.webp",
     banner: "/gogestion.webp",
-    links: { demo: "https://gogestion-dusky.vercel.app" },
+    links: {},
     copy: {
       recruiter: {
         blurb:
           "A signature website for a group operating ten prestige riads across the Marrakech medina — SPA, hammam and rooftop terraces brought together under one collection. It frames the portfolio as a single luxury brand and steers high-intent guests toward booking.",
-        cta: { label: "Visit live site", href: "https://gogestion-dusky.vercel.app" },
+        cta: { label: "Request a walkthrough", href: EMAIL },
       },
       developer: {
         blurb:
           "Next.js + React + TypeScript, French-first. Editorial typography over courtyard imagery, a unified visual identity across ten properties, and a calm, gallery-style browsing rhythm that lets each riad breathe without fragmenting the brand.",
-        cta: { label: "Visit live site", href: "https://gogestion-dusky.vercel.app" },
+        cta: { label: "Ask for a walkthrough", href: EMAIL },
       },
       curious: {
         blurb:
           "A site for a group that runs ten gorgeous riads in the old medina of Marrakech, all under one roof — pools, hammams, rooftop terraces. I wanted it to feel like one elegant collection, not ten separate hotels.",
-        cta: { label: "Take a look", href: "https://gogestion-dusky.vercel.app" },
+        cta: { label: "Ask me about it", href: EMAIL },
       },
     },
   },
@@ -203,22 +204,22 @@ export const catalog: CatalogItem[] = [
     accent: ["#d4694a", "#3a1c12"],
     image: "/visitare-il-marocco.webp",
     banner: "/visitare-il-marocco.webp",
-    links: { demo: "https://visitareilmarocco.vercel.app" },
+    links: { demo: "https://www.visitareilmarocco.com" },
     copy: {
       recruiter: {
         blurb:
-          "An Italian-language website for a tourism agency targeting Italian travellers — 'Il Marocco, raccontato da chi lo ama.' It packages guided tours and bespoke trips across Morocco and routes interested visitors straight to a WhatsApp conversation.",
-        cta: { label: "Visit live site", href: "https://visitareilmarocco.vercel.app" },
+          "An Italian-language website for a tourism agency targeting Italian travellers — 'Viaggi privati in Marocco, disegnati uno per uno.' It packages guided tours and bespoke trips across Morocco and routes interested visitors straight to a WhatsApp conversation.",
+        cta: { label: "Visit live site", href: "https://www.visitareilmarocco.com" },
       },
       developer: {
         blurb:
           "Next.js + React + TypeScript, fully localized in Italian. Warm terracotta-and-cream identity, editorial serif display, and a low-friction inquiry path that drops visitors into WhatsApp instead of a long form — built around how this audience actually converts.",
-        cta: { label: "Visit live site", href: "https://visitareilmarocco.vercel.app" },
+        cta: { label: "Visit live site", href: "https://www.visitareilmarocco.com" },
       },
       curious: {
         blurb:
           "A site entirely in Italian for an agency that brings Italian tourists to Morocco — tours, trips, the whole thing. Warm desert colors, and you can just tap straight through to WhatsApp to plan a trip.",
-        cta: { label: "Take a look", href: "https://visitareilmarocco.vercel.app" },
+        cta: { label: "Take a look", href: "https://www.visitareilmarocco.com" },
       },
     },
   },
@@ -358,6 +359,142 @@ export const catalog: CatalogItem[] = [
             "Quote flow hands off to WhatsApp from any service page — no booking backend to maintain.",
           curious:
             "Want a price? Tap, and you're chatting with them on WhatsApp.",
+        },
+      },
+    ],
+  },
+  {
+    id: "idol-trans",
+    title: "IDOL TRANS",
+    type: "project",
+    category: "web",
+    year: "2026",
+    releasedAt: "2026-11",
+    featured: true,
+    maturity: "Live",
+    tags: ["Transfers", "4×4 Journeys", "Trilingual", "Scroll Storytelling"],
+    stack: ["Astro", "Lenis", "Vercel"],
+    role: "Website upgrade, design & front-end development",
+    match: 97,
+    accent: ["#d6c3a1", "#16211c"],
+    links: { demo: "https://idol-trans.com" },
+    copy: {
+      recruiter: {
+        blurb:
+          "An upgrade from a simple HTML site to a premium one for IDOL TRANS, a Moroccan tourism-transport company: private 4×4 journeys in Toyota Land Cruisers, day trips, and airport transfers or private drives anywhere in the country. 22 journeys and 10 day trips from four cities, in English, French and Spanish, with a quote form that writes the WhatsApp message for the traveller.",
+        cta: { label: "Visit live site", href: "https://idol-trans.com" },
+      },
+      developer: {
+        blurb:
+          "Astro with Lenis smooth scrolling. The homepage is a road trip: scrolling drives an odometer and a 'next stop' readout from Marrakech over the Tizi n'Tichka to Merzouga. Hover or tap a journey and its route draws across the map; a From/To picker plans any transfer. EN/FR/ES with hreflang, and a quote form that composes the WhatsApp message, with an email fallback.",
+        cta: { label: "Visit live site", href: "https://idol-trans.com" },
+      },
+      curious: {
+        blurb:
+          "A transport company that drives visitors around Morocco in big Land Cruisers, or just picks them up at the airport. Scroll the homepage and you're on the road: a counter ticks off the kilometres from Marrakech to the Sahara. Pick a trip and its route draws itself on the map. English, French or Spanish.",
+        cta: { label: "Take a look", href: "https://idol-trans.com" },
+      },
+    },
+    episodes: [
+      {
+        title: "From Plain HTML to Premium",
+        synopsis: {
+          recruiter:
+            "The old site was a simple HTML page. The new one gives a small transport company the presence of a boutique travel brand, and keeps the direct line to the founder on WhatsApp.",
+          developer:
+            "Rebuilt in Astro as a multi-page site: a page per journey with its route map and day-by-day stages, plus excursions and transfers sections, in three locales.",
+          curious:
+            "Before: one simple page. After: a site that feels like a travel magazine.",
+        },
+      },
+      {
+        title: "The Road, Scrolled",
+        synopsis: {
+          recruiter:
+            "The homepage sells the experience by letting visitors ride it: stops and kilometres tick by as they scroll, from Marrakech to the Erg Chebbi dunes.",
+          developer:
+            "Scroll-linked odometer and 'next stop' captions keyed to real road distances (Tizi n'Tichka at km 105, Merzouga at km 610), on top of Lenis smooth scrolling.",
+          curious:
+            "Scroll and you drive. The counter shows how far into the trip you are.",
+        },
+      },
+      {
+        title: "Any A to Any B",
+        synopsis: {
+          recruiter:
+            "Transfers and quotes built around WhatsApp: travellers pick a journey or a route, and the form writes the message for them, with email as a fallback.",
+          developer:
+            "From/To picker over airports, cities and landmarks; the quote form turns journey, dates, travellers and notes into a prefilled wa.me message, with a mailto fallback.",
+          curious:
+            "Need a ride from the airport to anywhere? Pick the two places and send. The message is written for you.",
+        },
+      },
+    ],
+  },
+  {
+    id: "morocco-travel-4x4",
+    title: "Morocco Travel 4×4",
+    type: "project",
+    category: "web",
+    year: "2026",
+    releasedAt: "2026-11",
+    featured: true,
+    maturity: "Live",
+    tags: ["Tour Operator", "Private 4×4 Tours", "Trip Planner", "EN/ES"],
+    stack: ["Astro", "Vercel"],
+    role: "Website rebuild, design & front-end development",
+    match: 96,
+    accent: ["#b5482a", "#24352b"],
+    links: { demo: "https://moroccotravel4x4.com" },
+    copy: {
+      recruiter: {
+        blurb:
+          "A from-scratch rebuild for Morocco Travel 4×4, a tour operator running private 4×4 trips through the Sahara, the Atlas and the Imperial Cities. 23 tours, a page for each departure city, and a trip planner that narrows the catalogue to the journeys that fit before asking for a free quote. In English and Spanish, with WhatsApp one tap away.",
+        cta: { label: "Visit live site", href: "https://moroccotravel4x4.com" },
+      },
+      developer: {
+        blurb:
+          "Astro, statically built on Vercel. The hero draws one real 10-day itinerary to scale across a map of Morocco, with a live day, kilometre and place readout. 23 tour pages, six departure-city pages, a journal and an FAQ; a step-by-step planner that filters journeys, then a detailed quote form. EN/ES with hreflang, TravelAgency structured data and self-hosted variable fonts.",
+        cta: { label: "Visit live site", href: "https://moroccotravel4x4.com" },
+      },
+      curious: {
+        blurb:
+          "A company that drives travellers around Morocco in 4×4s: desert, mountains, old cities. The homepage draws one of their real 10-day trips across the map and counts the kilometres as it goes. Tell the planner how many days you have and what you love, and it shows you the trips that fit.",
+        cta: { label: "Take a look", href: "https://moroccotravel4x4.com" },
+      },
+    },
+    episodes: [
+      {
+        title: "Drawn to Scale",
+        synopsis: {
+          recruiter:
+            "The best-selling 10-day route, drawn across Morocco on the homepage: visitors see the trip, the distance and the stops before they read a word of sales copy.",
+          developer:
+            "A map-driven hero that animates a real 1,637 km itinerary with a day, km and place readout, the Atlas and Rif ranges labelled along the way.",
+          curious:
+            "The route draws itself across the map, and a little counter tracks the day and the kilometres.",
+        },
+      },
+      {
+        title: "Design Your Journey",
+        synopsis: {
+          recruiter:
+            "A planner asks four questions (days, arrival city, interests, pace) and answers with matching tours, then a full quote request that gives the team what they need to reply with a price.",
+          developer:
+            "Multi-step planner that filters the tour catalogue, then hands off to a structured quote form: dates, travellers, accommodation level, budget, interests and preferred reply channel.",
+          curious:
+            "Answer a few questions and it suggests trips. Like a travel agent who doesn't make you call.",
+        },
+      },
+      {
+        title: "Six Ways In",
+        synopsis: {
+          recruiter:
+            "Tours are organised by where travellers land (Marrakech, Fes, Casablanca, Ouarzazate, Errachidia, Tangier), in English and Spanish, so each market finds its starting point.",
+          developer:
+            "Departure-city landing pages, 23 tour pages, journal and FAQ, all in EN and ES with hreflang alternates and TravelAgency JSON-LD.",
+          curious:
+            "Pick the city you fly into and it shows the trips that start there. In English or Spanish.",
         },
       },
     ],
@@ -524,12 +661,14 @@ export const catalog: CatalogItem[] = [
         label: "Excursions site",
         href: "https://palais-andara-excursions.vercel.app",
         image: "/palais-andara-excursions.webp",
+        previewId: "palais-andara",
         note: "EN/FR brochures (38 pages each), in-browser or PDF, with WhatsApp booking.",
       },
       {
         label: "Digital menu",
         href: "https://andara-menu.vercel.app",
         image: "/palais-andara-menu.webp",
+        previewId: "palais-andara-menu",
         note: "Bilingual kitchen and drinks menu for guests.",
       },
     ],
@@ -664,29 +803,29 @@ export const catalog: CatalogItem[] = [
     year: "2026",
     releasedAt: "2026-10",
     featured: true,
-    maturity: "Live",
+    maturity: "Delivered",
     tags: ["Education", "Trilingual School", "Casablanca", "Enrolment"],
     role: "Website design & front-end development",
     match: 94,
     accent: ["#2f5d8a", "#0f1f33"],
     image: "/groupe-scolaire-badry.webp",
     banner: "/groupe-scolaire-badry.webp",
-    links: { demo: "https://groupescolairebadry.ma" },
+    links: {},
     copy: {
       recruiter: {
         blurb:
           "A website for Groupe Scolaire Badry, a trilingual private school in Casablanca (Arabic, French, English) running from kindergarten to middle school on a path toward the International Baccalaureate. Editorial and reassuring, with a clear enrolment flow and WhatsApp contact for parents.",
-        cta: { label: "Visit live site", href: "https://groupescolairebadry.ma" },
+        cta: { label: "Request a walkthrough", href: EMAIL },
       },
       developer: {
         blurb:
           "An editorial serif design that makes a school site feel calm and credible. Pages are structured around what parents actually ask — levels from kindergarten to middle school, the trilingual programme, the IB pathway — with an enrolment flow and WhatsApp contact as the two conversion paths.",
-        cta: { label: "Visit live site", href: "https://groupescolairebadry.ma" },
+        cta: { label: "Ask for a walkthrough", href: EMAIL },
       },
       curious: {
         blurb:
           "A website for a school in Casablanca where kids learn in Arabic, French and English, from kindergarten through middle school. Parents can start enrolment online or just send a WhatsApp message.",
-        cta: { label: "Take a look", href: "https://groupescolairebadry.ma" },
+        cta: { label: "Ask me about it", href: EMAIL },
       },
     },
     episodes: [
@@ -1968,6 +2107,23 @@ export const catalog: CatalogItem[] = [
   },
 ];
 
+// Captured previews (npm run previews) replace the hand-made screenshots: the
+// poster becomes the card/banner art and the trailer plays on hover/focus.
+function withPreview(item: CatalogItem): CatalogItem {
+  const preview = PREVIEWS[item.id];
+  const deliverables = item.deliverables?.map((d) => {
+    const p = d.previewId ? PREVIEWS[d.previewId] : undefined;
+    return p ? { ...d, image: p.poster } : d;
+  });
+  return {
+    ...item,
+    ...(deliverables ? { deliverables } : {}),
+    ...(preview ? { image: preview.poster, banner: preview.poster, preview } : {}),
+  };
+}
+
+export const catalog: CatalogItem[] = entries.map(withPreview);
+
 // Fast lookup by id.
 export const catalogById: Record<string, CatalogItem> = Object.fromEntries(
   catalog.map((item) => [item.id, item]),
@@ -2025,12 +2181,12 @@ export const rows: RowConfig[] = [
       "moroccan-mirage",
       "mnq-trading-assistant",
       "tawada-desert-camp",
+      "idol-trans",
       "morocco-transit",
       "sigmapack-builder",
       "riad-jabador",
+      "morocco-travel-4x4",
       "mahal-productions",
-      "izil-morocco",
-      "gogestion",
     ],
   },
   // A curated, mixed spotlight — the best of every pillar in one shelf.
@@ -2043,7 +2199,7 @@ export const rows: RowConfig[] = [
       "tawada-desert-camp",
       "mnq-trading-assistant",
       "sigmapack-builder",
-      "gogestion",
+      "idol-trans",
       "automate",
       "attck-tagger",
       "the-seven-saints",
@@ -2055,6 +2211,8 @@ export const rows: RowConfig[] = [
     itemIds: [
       "moroccan-mirage",
       "tawada-desert-camp",
+      "idol-trans",
+      "morocco-travel-4x4",
       "morocco-transit",
       "riad-jabador",
       "mahal-productions",
@@ -2076,6 +2234,8 @@ export const rows: RowConfig[] = [
       "the-seven-saints",
       "riad-jabador",
       "moroccan-mirage",
+      "idol-trans",
+      "morocco-travel-4x4",
       "morocco-transit",
       "izil-morocco",
       "gogestion",

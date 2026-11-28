@@ -88,6 +88,11 @@ export interface CatalogItem {
   video?: string;
   /** a demo clip shown under "Trailers & More" in the detail modal */
   trailer?: Trailer;
+  /**
+   * Captured preview of the live site (scripts/capture-previews.mjs): poster +
+   * scroll-through trailer. Merged in from src/data/previews.json, never typed by hand.
+   */
+  preview?: Preview;
   /** completion month "YYYY-MM" — drives the time-boxed "New Release" badge */
   releasedAt?: string;
   /** episode-style chapters on the title page, narrated per persona */
@@ -119,6 +124,31 @@ export interface Deliverable {
   /** "/name.webp" — AVIF/640w siblings are derived */
   image: string;
   note: string;
+  /** previews.json key whose poster replaces `image` once captured */
+  previewId?: string;
+}
+
+/** One captured site preview (see scripts/capture-previews.mjs). */
+export interface Preview {
+  /** live URL that was captured */
+  url: string;
+  /** "YYYY-MM-DD" */
+  capturedAt: string;
+  /** 1600×900 WebP poster — the trailer's first frame; AVIF + 640w siblings exist */
+  poster: string;
+  /** scroll-through trailer, 960×540 */
+  webm: string;
+  mp4: string;
+  /** seconds */
+  duration: number;
+  /** 1200×630 social card cut from the poster */
+  og: string;
+  /** 390-wide full page (shipped at 520px), for the phone frame */
+  mobile?: string;
+  mobileWidth?: number;
+  mobileHeight?: number;
+  pageHeight?: number;
+  deliverableOf?: string;
 }
 
 export type RowKey =

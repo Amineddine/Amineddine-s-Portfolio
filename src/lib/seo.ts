@@ -25,11 +25,22 @@ export const PERSON = {
   linkedin: "https://www.linkedin.com/in/amineddine-znin-z999",
   country: "Morocco",
   countryCode: "MA",
+  city: "Marrakech",
+  region: "Marrakech-Safi",
+  telephone: "+212766171159",
+} as const;
+
+/** Postal address as far as it is public: the city, not a street. */
+const ADDRESS = {
+  "@type": "PostalAddress",
+  addressLocality: "Marrakech",
+  addressRegion: "Marrakech-Safi",
+  addressCountry: "MA",
 } as const;
 
 /** Third-person entity description — the quotable summary for AI engines. */
 export const PERSON_DESCRIPTION =
-  "Amineddine Znin is a Morocco-based software developer, freelancer and cybersecurity builder, available for work globally. He builds production websites and creative web experiences with Next.js, React and TypeScript, and security & detection-engineering tooling with Python, MITRE ATT&CK and Sigma. He also builds AI-automation systems for businesses.";
+  "Amineddine Znin is a software developer, freelancer and cybersecurity builder based in Marrakech, Morocco, available for work globally. He builds production websites and creative web experiences with Next.js, React and TypeScript, and security & detection-engineering tooling with Python, MITRE ATT&CK and Sigma. He also builds AI-automation systems for businesses.";
 
 /** Topics the entity is knowledgeable about (drives Person.knowsAbout). */
 export const KNOWS_ABOUT = [
@@ -82,10 +93,119 @@ export function personSchema() {
     description: PERSON_DESCRIPTION,
     knowsAbout: KNOWS_ABOUT,
     email: `mailto:${PERSON.email}`,
-    address: { "@type": "PostalAddress", addressCountry: PERSON.countryCode },
+    address: ADDRESS,
+    homeLocation: { "@type": "City", name: PERSON.city },
     nationality: { "@type": "Country", name: PERSON.country },
+    knowsLanguage: ["en", "fr"],
     sameAs: [PERSON.github, PERSON.linkedin],
   };
+}
+
+/** The services on offer — each with the page that describes it. */
+export const SERVICES = [
+  {
+    name: "Website design & development for riads, hotels and desert camps",
+    url: "/websites-for-riads-and-hotels",
+  },
+  {
+    name: "Websites for tour operators, travel agencies and transfer companies",
+    url: "/websites-for-tour-operators",
+  },
+  { name: "Next.js, React & TypeScript web development", url: "/browse/developer" },
+  { name: "Cybersecurity & detection engineering (MITRE ATT&CK, Sigma)", url: "/browse/recruiter" },
+  { name: "AI automation for businesses", url: "/title/automate" },
+];
+
+/**
+ * The freelance practice as a local business: Marrakech, the services, how to
+ * reach it. Linked to the Person as founder.
+ */
+export function professionalServiceSchema() {
+  return {
+    "@type": "ProfessionalService",
+    "@id": `${SITE_URL}/#business`,
+    name: "Amineddine Znin — Web Development, Cybersecurity & AI Automation",
+    alternateName: "Amineddine Znin",
+    description:
+      "Freelance web developer in Marrakech, Morocco: fast, multilingual websites for riads, hotels, tour operators and local businesses, plus cybersecurity and AI-automation work.",
+    url: `${SITE_URL}/`,
+    image: abs(OG_IMAGE),
+    logo: abs("/favicons/android-chrome-512x512.png"),
+    email: PERSON.email,
+    telephone: PERSON.telephone,
+    address: ADDRESS,
+    areaServed: [
+      { "@type": "City", name: "Marrakech" },
+      { "@type": "Country", name: "Morocco" },
+    ],
+    knowsLanguage: ["en", "fr"],
+    founder: { "@id": `${SITE_URL}/#person` },
+    sameAs: [PERSON.github, PERSON.linkedin],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Services",
+      itemListElement: SERVICES.map((svc) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: svc.name, url: abs(svc.url) },
+      })),
+    },
+  };
+}
+
+/** One service page: a Service offered by the business, with its example work. */
+export function serviceSchema(opts: {
+  path: string;
+  name: string;
+  serviceType: string;
+  description: string;
+  locale: string;
+  work: CatalogItem[];
+}) {
+  return {
+    "@type": "Service",
+    "@id": `${abs(opts.path)}#service`,
+    name: opts.name,
+    serviceType: opts.serviceType,
+    description: opts.description,
+    url: abs(opts.path),
+    inLanguage: opts.locale,
+    provider: { "@id": `${SITE_URL}/#business` },
+    areaServed: [
+      { "@type": "City", name: "Marrakech" },
+      { "@type": "Country", name: "Morocco" },
+    ],
+    subjectOf: opts.work.map((item) => ({ "@id": projectId(item) })),
+  };
+}
+
+/** A landing page (FR home or a service page). */
+export function landingPageSchema(opts: {
+  path: string;
+  title: string;
+  description: string;
+  locale: string;
+  about: string;
+  image?: string;
+}) {
+  return {
+    "@type": "WebPage",
+    "@id": `${abs(opts.path)}#webpage`,
+    url: abs(opts.path),
+    name: opts.title,
+    description: opts.description,
+    inLanguage: opts.locale,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": opts.about },
+    ...(opts.image ? { primaryImageOfPage: abs(opts.image) } : {}),
+  };
+}
+
+/**
+ * hreflang alternates for a page that exists in both languages, in the shape
+ * Next's `alternates.languages` expects. x-default is the English page.
+ */
+export function languageAlternates(en: string, fr: string) {
+  return { en, fr, "x-default": en };
 }
 
 export function websiteSchema() {
@@ -98,6 +218,7 @@ export function websiteSchema() {
     inLanguage: ["en", "fr"],
     author: { "@id": `${SITE_URL}/#person` },
     publisher: { "@id": `${SITE_URL}/#person` },
+    about: { "@id": `${SITE_URL}/#business` },
   };
 }
 
@@ -156,15 +277,27 @@ export function projectSchema(item: CatalogItem) {
     : /^\d{4}$/.test(item.year)
       ? `${item.year}-01-01`
       : undefined;
-  const sameAs = [...new Set([...(live ? [abs(live)] : []), ...extra])];
+  const titleUrl = abs(`/title/${item.id}`);
+  // a client website: the live site IS the work, published by the client
+  const clientSite = !isSoftware && item.links.demo ? abs(item.links.demo) : undefined;
+  const sameAs = [...new Set([...(live && !clientSite ? [abs(live)] : []), ...extra])].filter(
+    (u) => u !== clientSite,
+  );
   return {
     "@type": isSoftware ? "SoftwareApplication" : "CreativeWork",
     "@id": projectId(item),
     name: item.title,
     description: item.copy.recruiter.blurb,
-    url: abs(`/title/${item.id}`),
+    url: clientSite ?? titleUrl,
+    mainEntityOfPage: titleUrl,
+    ...(clientSite
+      ? {
+          genre: "Website",
+          publisher: { "@type": "Organization", name: item.title, url: clientSite },
+        }
+      : {}),
     ...(sameAs.length ? { sameAs } : {}),
-    ...(item.image ? { image: abs(item.image) } : {}),
+    ...(item.image ? { image: abs(item.image), thumbnailUrl: abs(item.image) } : {}),
     ...(isSoftware
       ? {
           applicationCategory:
@@ -202,13 +335,15 @@ export function workListSchema(items: CatalogItem[]) {
 }
 
 /** A /title/[id] page: a WebPage whose main entity is the project. */
-export function titlePageSchema(item: CatalogItem) {
-  const path = `/title/${item.id}`;
+export function titlePageSchema(item: CatalogItem, opts: { locale?: "en" | "fr"; name?: string } = {}) {
+  const locale = opts.locale ?? "en";
+  const path = `${locale === "fr" ? "/fr" : ""}/title/${item.id}`;
   return {
     "@type": "WebPage",
     "@id": `${SITE_URL}${path}#webpage`,
     url: abs(path),
-    name: `${item.title} — ${PERSON.name}`,
+    name: opts.name ?? `${item.title} — ${PERSON.name}`,
+    inLanguage: locale,
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": projectId(item) },
     mainEntity: { "@id": projectId(item) },
@@ -217,7 +352,9 @@ export function titlePageSchema(item: CatalogItem) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: "Work", item: `${SITE_URL}/browse/developer` },
+        locale === "fr"
+          ? { "@type": "ListItem", position: 2, name: "Réalisations", item: `${SITE_URL}/fr` }
+          : { "@type": "ListItem", position: 2, name: "Work", item: `${SITE_URL}/browse/developer` },
         { "@type": "ListItem", position: 3, name: item.title, item: abs(path) },
       ],
     },

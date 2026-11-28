@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
+import Link from "next/link";
 import { personaList } from "@/data/personas";
 import { usePersona } from "@/context/PersonaContext";
 import { t, personaLabel, personaBadge, LOCALES, localeName } from "@/data/i18n";
@@ -155,6 +156,42 @@ export default function ProfileGate({
       >
         <LanguageButton />
       </motion.div>
+
+      {!compact && <GateLinks />}
     </div>
+  );
+}
+
+/** Small footer links under the gate: the service pages and the French site. */
+function GateLinks() {
+  const { locale } = usePersona();
+  const links =
+    locale === "fr"
+      ? [
+          { label: "Développeur web à Marrakech", href: "/fr" },
+          { label: "Site web pour riad et hôtel", href: "/fr/creation-site-web-riad-hotel" },
+          { label: "Site web pour agence de voyage", href: "/fr/site-web-agence-de-voyage" },
+        ]
+      : [
+          { label: "Websites for riads & hotels", href: "/websites-for-riads-and-hotels" },
+          { label: "Websites for tour operators", href: "/websites-for-tour-operators" },
+          { label: "Développeur web à Marrakech", href: "/fr" },
+        ];
+  return (
+    <nav
+      aria-label="Services"
+      className="absolute inset-x-0 bottom-5 flex flex-wrap justify-center gap-x-5 gap-y-1 px-4 text-xs text-[#808080]"
+    >
+      {links.map((link) => (
+        <Link
+          key={link.href}
+          href={link.href}
+          hrefLang={link.href.startsWith("/fr") && locale !== "fr" ? "fr" : undefined}
+          className="transition-colors hover:text-white"
+        >
+          {link.label}
+        </Link>
+      ))}
+    </nav>
   );
 }

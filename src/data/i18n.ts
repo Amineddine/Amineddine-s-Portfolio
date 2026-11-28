@@ -35,6 +35,8 @@ interface UIStrings {
   trailers: string;
   fullscreen: string;
   readArticle: string;
+  onPhone: string;
+  onPhoneNote: (date: string) => string;
   article: string;
   minRead: (n: number) => string;
   sameClient: string;
@@ -74,6 +76,8 @@ const en: UIStrings = {
   trailers: "Trailers & More",
   fullscreen: "play fullscreen",
   readArticle: "Read the article",
+  onPhone: "On a phone",
+  onPhoneNote: (date) => `The live site at phone width, top to bottom. Scroll inside the frame. Captured ${date}.`,
   article: "Article",
   minRead: (n) => `${n} min read`,
   sameClient: "Same client",
@@ -124,6 +128,8 @@ const fr: UIStrings = {
   trailers: "Bandes-annonces et plus",
   fullscreen: "lire en plein écran",
   readArticle: "Lire l'article",
+  onPhone: "Sur mobile",
+  onPhoneNote: (date) => `Le site en ligne en largeur mobile, de haut en bas. Faites défiler dans le cadre. Capturé le ${date}.`,
   article: "Article",
   minRead: (n) => `${n} min de lecture`,
   sameClient: "Même client",

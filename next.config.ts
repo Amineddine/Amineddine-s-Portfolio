@@ -51,6 +51,11 @@ const nextConfig: NextConfig = {
         source: "/:file([a-z0-9-]+\\.[0-9a-f]{8}\\.(?:webm|mp4|webp))",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      // captured site previews (scripts/capture-previews.mjs) — all content-hashed
+      {
+        source: "/previews/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
   // True 301s (Next's `permanent: true` would emit 308).

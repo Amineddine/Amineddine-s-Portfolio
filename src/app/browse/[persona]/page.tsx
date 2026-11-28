@@ -7,6 +7,7 @@ import Browse from "@/components/netflix/Browse";
 import EntityContent from "@/components/seo/EntityContent";
 import JsonLd from "@/components/seo/JsonLd";
 import {
+  OG_IMAGE,
   breadcrumbSchema,
   graph,
   personSchema,
@@ -27,21 +28,19 @@ const META: Record<
   { title: string; description: string }
 > = {
   recruiter: {
-    title:
-      "Hire Amineddine Znin — Freelance Software Developer & Cybersecurity Builder (Morocco)",
+    title: "Hire Amineddine Znin — Web, Security & AI Engineer, Morocco",
     description:
-      "Morocco-based freelance software developer available globally. Production websites in Next.js/React/TypeScript for hospitality, travel, education and film clients, security-aware systems and AI automation — delivered polished and on time.",
+      "Freelance software engineer in Marrakech, Morocco, available worldwide: production Next.js websites, cybersecurity and detection engineering, AI automation.",
   },
   developer: {
-    title:
-      "Amineddine Znin for Engineers — Full-Stack Web & Detection Engineering",
+    title: "Next.js & TypeScript Developer in Morocco — Amineddine Znin",
     description:
-      "The engineering cut: React/Next.js/TypeScript front-end, Python back-ends, AI automation (Telegram + Gemini vision) and detection engineering with MITRE ATT&CK and Sigma. Architecture, tradeoffs and open-source security tooling.",
+      "The engineering cut: Next.js, React and TypeScript builds, Python back-ends, AI automation and detection engineering with MITRE ATT&CK and Sigma.",
   },
   curious: {
-    title: "Get to Know Amineddine Znin — Developer & Security Builder",
+    title: "Get to Know Amineddine Znin — Developer in Marrakech",
     description:
-      "The plain-language story: a Morocco-based developer who builds desert-camp, riad and road-trip websites, a trading-prep Telegram bot and security tools that catch the weird stuff. No buzzwords — just the work and the why.",
+      "The plain-language story: riad, desert-camp and road-trip websites, a trading-prep Telegram bot and security tools that catch the weird stuff.",
   },
 };
 
@@ -55,16 +54,18 @@ export async function generateMetadata({
   const meta = META[persona];
   const path = `/browse/${persona}`;
   return {
-    title: meta.title,
+    title: { absolute: meta.title },
     description: meta.description,
     alternates: { canonical: path },
+    // page-level openGraph/twitter replace the layout's, images included
     openGraph: {
       title: meta.title,
       description: meta.description,
       url: path,
       type: "profile",
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "AZ — Amineddine Znin · Now Showing" }],
     },
-    twitter: { title: meta.title, description: meta.description },
+    twitter: { card: "summary_large_image", title: meta.title, description: meta.description, images: [OG_IMAGE] },
   };
 }
 

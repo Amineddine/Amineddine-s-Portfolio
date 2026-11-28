@@ -30,6 +30,8 @@ export default function NetflixNav() {
   const router = useRouter();
   const pathname = usePathname();
   const onBlog = pathname.startsWith("/blog");
+  // pages without the browse rows (blog, landing pages): row links go to browse
+  const offBrowse = !(pathname === "/" || pathname.startsWith("/browse") || /^\/(fr\/)?title\//.test(pathname));
   const browseHref = `/browse/${persona ?? "developer"}`;
   const [solid, setSolid] = useState(false);
 
@@ -78,7 +80,7 @@ export default function NetflixNav() {
                 <button
                   type="button"
                   onClick={() =>
-                    onBlog && item.key !== "contact" ? router.push(browseHref) : item.action?.(openItem)
+                    offBrowse && item.key !== "contact" ? router.push(browseHref) : item.action?.(openItem)
                   }
                   className="text-sm text-[#e5e5e5] transition-colors duration-200 hover:text-white"
                 >

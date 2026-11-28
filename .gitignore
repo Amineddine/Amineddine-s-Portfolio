@@ -44,3 +44,6 @@ next-env.d.ts
 dev.log
 .agents/
 skills-lock.json
+
+# raw preview captures (full-page PNGs, frames) — scripts/capture-previews.mjs
+/previews-raw/
