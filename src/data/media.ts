@@ -5,7 +5,7 @@ export const MEDIA = {
   "reelWebm": "/cold-open.96d27ce3.webm",
   "reelMp4": "/cold-open.1e24318d.mp4",
   "reelPoster": "/cold-open-poster.2d494b4b.webp",
-  "hireFilm": "/hire.4d712a34.mp4",
+  "hireFilm": "/hire.bf8fec45.mp4",
   "mcphantomDemo": "/mcphantom-demo.d3a0d427.mp4",
   "mcphantomDemoPoster": "/mcphantom-demo-poster.e8453ec8.webp"
 } as const;
