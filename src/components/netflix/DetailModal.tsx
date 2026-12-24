@@ -11,6 +11,7 @@ import { itemCopy, t, type Locale } from "@/data/i18n";
 import type { CatalogItem, LinkKind, Persona } from "@/lib/types";
 import PlaceholderArt, { Picture } from "./PlaceholderArt";
 import PreviewVideo from "./PreviewVideo";
+import HireWindow from "./HireWindow";
 import ListButtons from "./ListButtons";
 import {
   PlayIcon,
@@ -46,6 +47,12 @@ export default function DetailModal() {
   const { activeItemId, openItem, closeItem: clearItem, persona, locale } = usePersona();
   const item = activeItemId ? getItem(activeItemId) : undefined;
   const reduce = useReducedMotion();
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  // a title opened from inside another one starts at its top
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 });
+  }, [activeItemId]);
 
   // Projects have real, crawlable title pages. While one is open the address
   // bar shows /title/[id] (shareable), without a route transition; closing
@@ -99,10 +106,13 @@ export default function DetailModal() {
     };
   }, [item, closeItem]);
 
+  const Body = item?.type === "about" ? HireWindow : ModalBody;
+
   return (
     <AnimatePresence>
       {item && (
         <motion.div
+          ref={scrollRef}
           className="fixed inset-0 z-[90] overflow-y-auto bg-black/80 md:py-10"
           data-lenis-prevent
           initial={{ opacity: 0 }}
@@ -132,7 +142,7 @@ export default function DetailModal() {
             transition={{ duration: 0.5, ease: EASE_OUT, opacity: { duration: 0.2 } }}
             onClick={(e) => e.stopPropagation()}
           >
-            <ModalBody
+            <Body
               key={item.id}
               item={item}
               persona={persona ?? "developer"}
@@ -305,6 +315,18 @@ function ModalBody({
               </span>
               <span className="truncate">{article.title}</span> →
             </Link>
+          )}
+
+          {item.scan && (
+            <a
+              href={item.scan}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 rounded border border-white/20 px-3.5 py-1.5 text-sm text-white/85 transition hover:border-white hover:bg-white/5"
+            >
+              <ExternalIcon width={14} height={14} />
+              {strings.viewCertificate}
+            </a>
           )}
 
           {links.length > 0 && (

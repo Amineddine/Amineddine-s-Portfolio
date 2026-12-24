@@ -103,6 +103,8 @@ export interface CatalogItem {
   deliverables?: Deliverable[];
   /** a sibling title from the same client, surfaced first in "More Like This" */
   companionId?: string;
+  /** the real certificate, as issued */
+  scan?: string;
   links: Partial<Record<LinkKind, string>>;
   copy: Record<Persona, PersonaCopy>;
 }

@@ -53,6 +53,7 @@ interface UIStrings {
   playTrailers: string;
   sceneHint: Record<NonNullable<CatalogItem["heroScene"]>, string>;
   tapHint: string;
+  viewCertificate: string;
   still: { heading: string; text: string; keep: string; write: string };
   watch: {
     back: string;
@@ -137,6 +138,7 @@ const en: UIStrings = {
     matrix: "Move to scan, click to sweep the matrix",
   },
   tapHint: "Tap to play",
+  viewCertificate: "View the certificate",
   still: {
     heading: "Are you still watching?",
     text: "If something here caught your eye, I'd love to hear which one.",
@@ -237,6 +239,7 @@ const fr: UIStrings = {
     matrix: "Bougez pour scanner, cliquez pour balayer la matrice",
   },
   tapHint: "Touchez pour jouer",
+  viewCertificate: "Voir le certificat",
   still: {
     heading: "Vous êtes toujours là ?",
     text: "Si un projet vous a plu, dites-moi lequel, ça m'intéresse.",

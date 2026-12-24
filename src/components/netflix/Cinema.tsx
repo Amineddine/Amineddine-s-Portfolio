@@ -5,16 +5,19 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePersona } from "@/context/PersonaContext";
 import { t } from "@/data/i18n";
+import stills from "@/data/stills.json";
 import { trailerItems } from "@/data/trailers";
 import { scrollToId } from "@/lib/scroll";
-import { Picture } from "./PlaceholderArt";
 import AzPortal from "./AzPortal";
-import PreviewVideo from "./PreviewVideo";
 import { ExternalIcon, InfoIcon } from "./icons";
 
-// Scroll-driven premiere: the camera goes through the AZ mark (AzPortal), and the newest sites play full-bleed, one per stretch of
-// scroll. On phones each film is the site's own mobile page, scrolled by you.
-const FILMS = trailerItems.slice(0, 4);
+// Scroll-driven premiere: the camera goes through the AZ mark (AzPortal), and the newest
+// sites fill the screen, three sharp stills each (scripts/capture-stills.mjs):
+// the trailers are 960×540, too soft at this size.
+type Stills = { desktop: string[]; mobile: string[] };
+const STILLS: Record<string, Stills | undefined> = stills;
+const FILMS = trailerItems.filter((item) => STILLS[item.id]).slice(0, 4);
+const SHOTS = 3;
 const FILMS_FROM = 0.34;
 const EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
 
@@ -24,11 +27,10 @@ export default function Cinema({ nextId }: { /** where "Skip" lands */ nextId: s
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const progress = useMotionValue(0);
-  const filmPan = useMotionValue(0); // 0–100% down the current mobile page
   const [film, setFilm] = useState(0);
   const [inside, setInside] = useState(false); // the camera has reached the screen
   const [near, setNear] = useState(false);
-  const [phone, setPhone] = useState(false);
+  const [shot, setShot] = useState(0);
 
   // measured on every scroll: rows above change height as they render
   useEffect(() => {
@@ -42,11 +44,10 @@ export default function Cinema({ nextId }: { /** where "Skip" lands */ nextId: s
       const p = Math.min(1, Math.max(0, -box.top / (box.height - vh)));
       progress.set(p);
       setNear(box.top < vh * 1.2 && box.bottom > 0);
-      setPhone(window.innerWidth < 768 && window.innerHeight > window.innerWidth);
       setInside(p >= FILMS_FROM - 0.06);
       const f = Math.min(FILMS.length - 0.001, Math.max(0, ((p - FILMS_FROM) / (1 - FILMS_FROM)) * FILMS.length));
       setFilm(Math.floor(f));
-      filmPan.set((f % 1) * 34);
+      setShot(Math.floor((f % 1) * SHOTS));
     };
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(measure);
@@ -59,10 +60,9 @@ export default function Cinema({ nextId }: { /** where "Skip" lands */ nextId: s
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", queue);
     };
-  }, [reduce, progress, filmPan]);
+  }, [reduce, progress]);
 
   const scale = useTransform(progress, [0.05, 0.36], [1.22, 1]);
-  const pan = useTransform(filmPan, (v) => `translateY(-${v}%)`);
 
   if (reduce) return null;
   const item = FILMS[film];
@@ -79,20 +79,7 @@ export default function Cinema({ nextId }: { /** where "Skip" lands */ nextId: s
               animate={{ clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 0.8, ease: EASE } }}
               exit={{ scale: 1.08, transition: { duration: 0.8, ease: EASE } }}
             >
-              {phone && item.preview.mobile ? (
-                near && (
-                  <motion.picture className="block" style={{ transform: pan }}>
-                    <source type="image/avif" srcSet={item.preview.mobile.replace(/\.webp$/, ".avif")} />
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={item.preview.mobile} alt="" className="block h-auto w-full" />
-                  </motion.picture>
-                )
-              ) : (
-                <>
-                  <Picture src={item.preview.poster} alt="" variant="banner" className="absolute inset-0 h-full w-full object-cover object-top" />
-                  <PreviewVideo preview={item.preview} active={near} />
-                </>
-              )}
+              {near && <Shots id={item.id} shot={shot} />}
             </motion.div>
           </AnimatePresence>
         </motion.div>
@@ -104,7 +91,7 @@ export default function Cinema({ nextId }: { /** where "Skip" lands */ nextId: s
           {inside && (
             <motion.div
               key={item.id}
-              className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/75 to-transparent px-4 pb-10 pt-40 md:px-[clamp(1rem,4vw,3.75rem)] md:pb-14"
+              className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/85 to-transparent px-4 pb-10 pt-40 md:px-[clamp(1rem,4vw,3.75rem)] md:pb-14"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1, transition: { duration: 0.35 } }}
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
@@ -156,4 +143,20 @@ export default function Cinema({ nextId }: { /** where "Skip" lands */ nextId: s
       </div>
     </section>
   );
+}
+
+/** A film's stills, stacked; the current one drifts slowly while it is up. */
+function Shots({ id, shot }: { id: string; shot: number }) {
+  const { desktop, mobile } = STILLS[id]!;
+  const avif = (src: string) => src.replace(/\.webp$/, ".avif");
+  const portrait = "(max-width: 767px) and (orientation: portrait)";
+  return desktop.map((src, i) => (
+    <picture key={src}>
+      <source media={portrait} type="image/avif" srcSet={avif(mobile[i])} />
+      <source media={portrait} srcSet={mobile[i]} />
+      <source type="image/avif" srcSet={avif(src)} />
+      { }
+      <img src={src} alt="" className="cinema-shot" data-on={i <= shot || undefined} data-now={i === shot || undefined} />
+    </picture>
+  ));
 }

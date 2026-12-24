@@ -1,0 +1,138 @@
+{
+  "about-amineddine": {
+    "art": "/art/about-amineddine.87146c07.webp",
+    "card": "/art/about-amineddine-card.dfd915e4.webp"
+  },
+  "wfm-management": {
+    "art": "/art/wfm-management.c403a1f1.webp",
+    "card": "/art/wfm-management-card.7eebd1ba.webp"
+  },
+  "automate": {
+    "art": "/art/automate.e2820411.webp",
+    "card": "/art/automate-card.e3ccda84.webp"
+  },
+  "mnq-trading-assistant": {
+    "art": "/art/mnq-trading-assistant.3a484ee6.webp",
+    "card": "/art/mnq-trading-assistant-card.668ccfba.webp"
+  },
+  "mcphantom": {
+    "art": "/art/mcphantom.5e0fc933.webp",
+    "card": "/art/mcphantom-card.17b2bfe3.webp"
+  },
+  "sigmapack-builder": {
+    "art": "/art/sigmapack-builder.f64cd6f0.webp",
+    "card": "/art/sigmapack-builder-card.30be4429.webp"
+  },
+  "soar-mini-enricher": {
+    "art": "/art/soar-mini-enricher.2eb4892d.webp",
+    "card": "/art/soar-mini-enricher-card.c266d404.webp"
+  },
+  "attck-tagger": {
+    "art": "/art/attck-tagger.9c98096f.webp",
+    "card": "/art/attck-tagger-card.5d2b7ec1.webp"
+  },
+  "rareguard": {
+    "art": "/art/rareguard.942b5d75.webp",
+    "card": "/art/rareguard-card.df795c43.webp"
+  },
+  "skill-frontend": {
+    "art": "/art/skill-frontend.1ee25243.webp",
+    "card": "/art/skill-frontend-card.ea9dfc61.webp"
+  },
+  "skill-backend": {
+    "art": "/art/skill-backend.94521368.webp",
+    "card": "/art/skill-backend-card.fbe5a32a.webp"
+  },
+  "skill-security": {
+    "art": "/art/skill-security.f1d5c89e.webp",
+    "card": "/art/skill-security-card.7a42c412.webp"
+  },
+  "skill-ops": {
+    "art": "/art/skill-ops.02a5d30c.webp",
+    "card": "/art/skill-ops-card.2c4e7320.webp"
+  },
+  "exp-product": {
+    "art": "/art/exp-product.3b66358c.webp",
+    "card": "/art/exp-product-card.f69e61f9.webp"
+  },
+  "exp-security": {
+    "art": "/art/exp-security.d91fbf8d.webp",
+    "card": "/art/exp-security-card.119d85d9.webp"
+  },
+  "exp-collab": {
+    "art": "/art/exp-collab.60c3ba35.webp",
+    "card": "/art/exp-collab-card.4eae5b4e.webp"
+  },
+  "exp-premium": {
+    "art": "/art/exp-premium.25194f5e.webp",
+    "card": "/art/exp-premium-card.96363f02.webp"
+  },
+  "cert-fullstack": {
+    "art": "/art/cert-fullstack.7a61b185.webp",
+    "card": "/art/cert-fullstack-card.40d70d65.webp"
+  },
+  "cert-attack": {
+    "art": "/art/cert-attack.fb4d08b9.webp",
+    "card": "/art/cert-attack-card.418c6d37.webp"
+  },
+  "cert-filesec": {
+    "art": "/art/cert-filesec.4de67761.webp",
+    "card": "/art/cert-filesec-card.3fec2475.webp"
+  },
+  "cert-soc": {
+    "art": "/art/cert-soc.4c4197c6.webp",
+    "card": "/art/cert-soc-card.71e0d092.webp"
+  },
+  "cert-founder": {
+    "art": "/art/cert-founder.08f2f21a.webp",
+    "card": "/art/cert-founder-card.94d1df66.webp"
+  },
+  "cert-cloud": {
+    "art": "/art/cert-cloud.ebc2208a.webp",
+    "card": "/art/cert-cloud-card.61fdc293.webp"
+  },
+  "cert-ai-fluency-foundations": {
+    "art": "/art/cert-ai-fluency-foundations.7102478e.webp",
+    "card": "/art/cert-ai-fluency-foundations-card.1eefa29c.webp"
+  },
+  "cert-ai-fluency-students": {
+    "art": "/art/cert-ai-fluency-students.8fc3d9cd.webp",
+    "card": "/art/cert-ai-fluency-students-card.49119cbb.webp"
+  },
+  "cert-ai-fluency-educators": {
+    "art": "/art/cert-ai-fluency-educators.997b8daf.webp",
+    "card": "/art/cert-ai-fluency-educators-card.6a8d2c89.webp"
+  },
+  "cert-claude-101": {
+    "art": "/art/cert-claude-101.6ad5e20e.webp",
+    "card": "/art/cert-claude-101-card.be2af6cf.webp"
+  },
+  "cert-claude-platform-101": {
+    "art": "/art/cert-claude-platform-101.384b2509.webp",
+    "card": "/art/cert-claude-platform-101-card.6fa0ca78.webp"
+  },
+  "cert-claude-api": {
+    "art": "/art/cert-claude-api.d975240f.webp",
+    "card": "/art/cert-claude-api-card.bef59aad.webp"
+  },
+  "cert-claude-code-101": {
+    "art": "/art/cert-claude-code-101.6bc13632.webp",
+    "card": "/art/cert-claude-code-101-card.f6932ba8.webp"
+  },
+  "cert-claude-code-in-action": {
+    "art": "/art/cert-claude-code-in-action.184c5bd1.webp",
+    "card": "/art/cert-claude-code-in-action-card.9cfa0ef3.webp"
+  },
+  "cert-claude-cowork": {
+    "art": "/art/cert-claude-cowork.0182c186.webp",
+    "card": "/art/cert-claude-cowork-card.05284681.webp"
+  },
+  "cert-mcp-intro": {
+    "art": "/art/cert-mcp-intro.c37acf5e.webp",
+    "card": "/art/cert-mcp-intro-card.7beef1d3.webp"
+  },
+  "cert-mcp-advanced": {
+    "art": "/art/cert-mcp-advanced.49093dbc.webp",
+    "card": "/art/cert-mcp-advanced-card.7fbd5530.webp"
+  }
+}

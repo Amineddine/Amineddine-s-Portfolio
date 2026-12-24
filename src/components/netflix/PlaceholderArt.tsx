@@ -155,8 +155,8 @@ export default function PlaceholderArt({
     // Certificates ship as light, paper-colored scans. On thumbnails we mat them
     // on a dark frame (contain + accent glow) so they read as framed credentials
     // instead of bright rectangles fighting the dark UI. The banner stays full-bleed.
-    // (generated /poster-* art is already dark and full-bleed — no mat needed)
-    if (item.type === "certification" && variant !== "banner" && !src.startsWith("/poster-")) {
+    // (generated /art/* art is already dark and full-bleed — no mat needed)
+    if (item.type === "certification" && variant !== "banner" && !src.startsWith("/art/")) {
       return (
         <div
           className={`relative h-full w-full overflow-hidden ${className}`}

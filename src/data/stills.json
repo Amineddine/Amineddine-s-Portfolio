@@ -1,0 +1,50 @@
+{
+  "morocco-travel-4x4": {
+    "desktop": [
+      "/stills/morocco-travel-4x4-d0.d7199127.webp",
+      "/stills/morocco-travel-4x4-d1.559ad8ef.webp",
+      "/stills/morocco-travel-4x4-d2.5e1810fc.webp"
+    ],
+    "mobile": [
+      "/stills/morocco-travel-4x4-m0.a9b0c113.webp",
+      "/stills/morocco-travel-4x4-m1.a15fa66b.webp",
+      "/stills/morocco-travel-4x4-m2.0ebcdb2e.webp"
+    ]
+  },
+  "mahal-productions": {
+    "desktop": [
+      "/stills/mahal-productions-d0.6e74bf04.webp",
+      "/stills/mahal-productions-d1.9ecfe9a9.webp",
+      "/stills/mahal-productions-d2.c7ff4c3c.webp"
+    ],
+    "mobile": [
+      "/stills/mahal-productions-m0.a9feacf0.webp",
+      "/stills/mahal-productions-m1.b09d4638.webp",
+      "/stills/mahal-productions-m2.45493cb7.webp"
+    ]
+  },
+  "idol-trans": {
+    "desktop": [
+      "/stills/idol-trans-d0.fa06edae.webp",
+      "/stills/idol-trans-d1.ada952ab.webp",
+      "/stills/idol-trans-d2.8c5d3ac7.webp"
+    ],
+    "mobile": [
+      "/stills/idol-trans-m0.06b84aa5.webp",
+      "/stills/idol-trans-m1.baf5e7be.webp",
+      "/stills/idol-trans-m2.9ed0f57d.webp"
+    ]
+  },
+  "kite-fun-morocco": {
+    "desktop": [
+      "/stills/kite-fun-morocco-d0.afa4d139.webp",
+      "/stills/kite-fun-morocco-d1.2fd6ab0b.webp",
+      "/stills/kite-fun-morocco-d2.75737559.webp"
+    ],
+    "mobile": [
+      "/stills/kite-fun-morocco-m0.8ac30687.webp",
+      "/stills/kite-fun-morocco-m1.41508768.webp",
+      "/stills/kite-fun-morocco-m2.72213831.webp"
+    ]
+  }
+}

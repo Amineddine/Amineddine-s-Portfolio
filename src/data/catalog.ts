@@ -2,6 +2,7 @@ import type { CatalogItem, Persona, RowConfig } from "@/lib/types";
 import { personas } from "./personas";
 import { MEDIA } from "./media";
 import { PREVIEWS } from "./previews";
+import { ART } from "./art";
 
 const GITHUB = "https://github.com/Amineddine";
 const EMAIL = "mailto:amineeddine006@gmail.com";
@@ -29,7 +30,6 @@ const entries: CatalogItem[] = [
     accent: ["#e50914", "#3a0608"],
     image: "/poster-about-amineddine.webp",
     banner: "/poster-about-amineddine.webp",
-    video: MEDIA.aboutCard,
     links: { github: GITHUB, linkedin: LINKEDIN, email: EMAIL },
     copy: {
       recruiter: {
@@ -2182,6 +2182,19 @@ const entries: CatalogItem[] = [
 
 // Captured previews (npm run previews) replace the hand-made screenshots: the
 // poster becomes the card/banner art and the trailer plays on hover/focus.
+// Everything that isn't a client site gets 3D card art instead (build-art.mjs).
+// The real certificate scans stay one click away.
+function withArt(item: CatalogItem): CatalogItem {
+  const art = ART[item.id];
+  if (!art) return item;
+  return {
+    ...item,
+    image: art.card,
+    banner: art.art,
+    heroArt: undefined,
+    ...(item.image?.startsWith("/cert-") ? { scan: item.image } : {}),
+  };
+}
 function withPreview(item: CatalogItem): CatalogItem {
   const preview = PREVIEWS[item.id];
   const deliverables = item.deliverables?.map((d) => {
@@ -2195,7 +2208,7 @@ function withPreview(item: CatalogItem): CatalogItem {
   };
 }
 
-export const catalog: CatalogItem[] = entries.map(withPreview);
+export const catalog: CatalogItem[] = entries.map((item) => withArt(withPreview(item)));
 
 // Fast lookup by id.
 export const catalogById: Record<string, CatalogItem> = Object.fromEntries(

@@ -15,7 +15,7 @@ const MEDIA = {
   reelWebm: "cold-open.webm",
   reelMp4: "cold-open.mp4",
   reelPoster: "cold-open-poster.webp",
-  aboutCard: "about-card.mp4",
+  hireFilm: "hire.mp4",
   mcphantomDemo: "mcphantom-demo.mp4",
   mcphantomDemoPoster: "mcphantom-demo-poster.webp",
 };

@@ -115,9 +115,9 @@ export default function TitleCard({ item, rank }: { item: CatalogItem; rank?: nu
         )}
 
         {item.inProgress && typeof item.progress === "number" && (
-          <span className="absolute inset-x-2 bottom-2 h-[3px] rounded-full bg-white/25">
+          <span className="absolute inset-x-0 bottom-0 h-1 bg-white/25">
             <span
-              className="block h-full rounded-full bg-nf-red"
+              className="block h-full bg-nf-red"
               style={{ width: `${item.progress}%` }}
             />
           </span>
