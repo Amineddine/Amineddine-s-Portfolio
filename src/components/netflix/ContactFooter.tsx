@@ -9,14 +9,16 @@ import { GithubIcon, ExternalIcon } from "./icons";
 /** Sitewide links to the service pages (crawlable, and useful for clients). */
 const serviceLinks = {
   en: [
-    { label: "Websites for riads & hotels", href: "/websites-for-riads-and-hotels" },
-    { label: "Websites for tour operators", href: "/websites-for-tour-operators" },
-    { label: "Développeur web à Marrakech (FR)", href: "/fr", lang: "fr" },
+    { label: "Websites for businesses", href: "/websites-for-businesses" },
+    { label: "Website trailers", href: "/watch" },
+    { label: "Blog", href: "/blog" },
+    { label: "Français", href: "/fr", lang: "fr" },
   ],
   fr: [
-    { label: "Création de site web pour riad et hôtel", href: "/fr/creation-site-web-riad-hotel" },
-    { label: "Site web pour agence de voyage", href: "/fr/site-web-agence-de-voyage" },
+    { label: "Création de site web pour entreprise", href: "/fr/creation-site-web-entreprise" },
     { label: "Développeur web à Marrakech", href: "/fr" },
+    { label: "Bandes-annonces", href: "/watch" },
+    { label: "Blog", href: "/blog" },
   ],
 } as const;
 

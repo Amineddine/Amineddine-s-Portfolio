@@ -19,7 +19,7 @@ const projects = catalog.filter((item) => item.type === "project");
 
 const TITLE = "Amineddine Znin — Web Developer in Marrakech, Morocco";
 const DESCRIPTION =
-  "Freelance web developer in Marrakech: fast Next.js websites for riads, hotels and tour operators, plus cybersecurity and AI-automation work. Pick a profile.";
+  "Websites, AI automation and security for businesses that want to look better, sell more and run smoother. Freelance developer in Marrakech, working worldwide.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

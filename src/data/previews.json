@@ -73,21 +73,21 @@
   },
   "mahal-productions": {
     "url": "https://www.mahalfilms-productions.com/",
-    "capturedAt": "2026-11-27",
-    "pageHeight": 5298,
-    "duration": 9,
-    "fps": 32,
-    "webm": "/previews/mahal-productions.2ef46f9b.webm",
-    "mp4": "/previews/mahal-productions.18ad9aa8.mp4",
+    "capturedAt": "2026-12-24",
+    "pageHeight": 9093,
+    "duration": 13.5,
+    "fps": 53,
+    "webm": "/previews/mahal-productions.b9610fbb.webm",
+    "mp4": "/previews/mahal-productions.1015271c.mp4",
     "bytes": {
-      "webm": 625032,
-      "mp4": 650779
+      "webm": 1005264,
+      "mp4": 1404004
     },
-    "poster": "/previews/mahal-productions-poster.751c2f9d.webp",
-    "og": "/previews/og-mahal-productions.e7c02755.jpg",
-    "mobile": "/previews/mahal-productions-mobile.0f60a76c.webp",
+    "poster": "/previews/mahal-productions-poster.5f16a508.webp",
+    "og": "/previews/og-mahal-productions.4c82d780.jpg",
+    "mobile": "/previews/mahal-productions-mobile.8cf9edce.webp",
     "mobileWidth": 520,
-    "mobileHeight": 6766
+    "mobileHeight": 11852
   },
   "moroccan-mirage": {
     "url": "https://www.moroccanmirage.com/",

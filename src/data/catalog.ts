@@ -800,66 +800,66 @@ const entries: CatalogItem[] = [
     type: "project",
     category: "web",
     year: "2026",
-    releasedAt: "2026-08",
+    releasedAt: "2026-12",
     featured: true,
     maturity: "Live",
-    tags: ["Film Production", "Production Services", "Morocco"],
-    stack: ["React", "Vite"],
-    role: "Website design & front-end development",
+    tags: ["Film Production", "Rebate Calculator", "Interactive Story", "Morocco"],
+    stack: ["Next.js", "React", "Vercel"],
+    role: "Website rebuild, design & development",
     match: 96,
     accent: ["#b08d57", "#1c1712"],
     image: "/mahal-productions.webp",
     banner: "/mahal-productions.webp",
-    links: { demo: "https://mahalfilms-productions.com" },
+    links: { demo: "https://www.mahalfilms-productions.com" },
     copy: {
       recruiter: {
         blurb:
-          "The website for Mahal Productions, a CCM-accredited production-services company established in 1998, based in Marrakech and Casablanca. It lays out what an international crew needs to shoot in Morocco — film permits, ATA carnet customs, crew, locations, casting, logistics and the 30% cash rebate — and turns it into a clear path to an inquiry.",
-        cta: { label: "Visit live site", href: "https://mahalfilms-productions.com" },
+          "A full rebuild for Mahal Productions, a CCM-accredited production-services company working in Morocco since 1998. The site opens behind a film set and tells producers what the company really does: permits, customs, crew, locations, equipment and logistics. A calculator then estimates how much of a shoot's budget Morocco's cash rebate could pay back, which is the number every producer wants first.",
+        cta: { label: "Visit live site", href: "https://www.mahalfilms-productions.com" },
       },
       developer: {
         blurb:
-          "React + Vite. Information architecture built around a producer's checklist — permits, ATA carnet customs, crew, locations, casting, logistics, Morocco's 30% cash rebate — each answerable at a glance. The 'Shot here' section presents the founder's crew credits, framed explicitly as personal credits rather than Mahal titles.",
-        cta: { label: "Visit live site", href: "https://mahalfilms-productions.com" },
+          "Rebuilt from React + Vite to Next.js. A scroll-led story starts on a real set and walks round to the back of it, followed by a service list with the detail one step away. The rebate calculator applies the CCM's published rules to a spend in dirhams and a day count, and says plainly that the result is indicative. A set builder takes any place you type and dresses it as a film set.",
+        cta: { label: "Visit live site", href: "https://www.mahalfilms-productions.com" },
       },
       curious: {
         blurb:
-          "A site for a film-services company that has been helping international productions shoot in Morocco since 1998 — permits, customs paperwork, crews, locations, the lot. The 'Shot here' section lists films the founder personally crewed on (personal credits, not the company's).",
-        cta: { label: "Take a look", href: "https://mahalfilms-productions.com" },
+          "When a film needs Jerusalem or Mogadishu, it's often really Morocco. This company handles everything behind that: permits, trucks, crew, meals. The site starts on a famous fake wall and shows you what's holding it up. You can type any place, even Mars, and it builds it as a film set.",
+        cta: { label: "Take a look", href: "https://www.mahalfilms-productions.com" },
       },
     },
     episodes: [
       {
-        title: "The Producer's Checklist",
+        title: "Behind the Wall",
         synopsis: {
           recruiter:
-            "Everything a foreign production asks first — permits, ATA carnet customs, crew, locations, casting, logistics — answered up front.",
+            "The opening turns a dry service list into a promise: you bring the film, we handle everything behind it.",
           developer:
-            "Services structured as a checklist a line producer can scan, each item linking to the detail.",
+            "A scroll-led opening that moves from the set to its scaffolding, then hands over to six services with the detail one step away.",
           curious:
-            "Shooting a film in another country involves a lot of paperwork. The site lists it all so nobody panics.",
+            "You see a grand old city wall. Then you find out it was plaster.",
         },
       },
       {
-        title: "The 30% Rebate",
+        title: "What You'd Get Back",
         synopsis: {
           recruiter:
-            "Morocco's 30% cash rebate surfaced as a headline reason to shoot here — the commercial hook for producers.",
+            "Producers enter their Morocco spend and shooting days, and see the rebate they could claim before they ever send an email.",
           developer:
-            "Rebate content given its own clear section rather than buried in an FAQ.",
+            "A rebate calculator built on the CCM's eligibility rules, with its assumptions, its source and the pending rate change stated beside the result.",
           curious:
-            "Morocco gives productions 30% back in cash. That's a big deal, so it gets its own spot.",
+            "Type in a budget and it tells you roughly how much Morocco would give back.",
         },
       },
       {
         title: "Credits, Honestly",
         synopsis: {
           recruiter:
-            "'Shot here' credits are presented as the founder's own crew credits — accurate, and more credible for it.",
+            "The founder's 57 crew credits are shown as his own, not as company titles, which makes them more believable.",
           developer:
-            "Copy and layout make the credit attribution unambiguous: personal crew credits, not company productions.",
+            "Copy and layout keep personal crew credits and company productions clearly apart.",
           curious:
-            "Those famous film titles? The founder worked on them as crew. The site says exactly that, nothing more.",
+            "The founder worked on some very famous films. The site says exactly that, and nothing more.",
         },
       },
     ],
@@ -1039,6 +1039,7 @@ const entries: CatalogItem[] = [
 
   {
     id: "mnq-trading-assistant",
+    heroScene: "market",
     title: "MNQ Trading Assistant",
     type: "project",
     category: "ops",
@@ -1122,6 +1123,7 @@ const entries: CatalogItem[] = [
   // ── Cybersecurity projects ────────────────────────────────────────────────
   {
     id: "mcphantom",
+    heroScene: "phantom",
     title: "MCPhantom",
     type: "project",
     category: "cybersecurity",
@@ -1240,6 +1242,7 @@ const entries: CatalogItem[] = [
   },
   {
     id: "sigmapack-builder",
+    heroScene: "rules",
     title: "SigmaPack-Builder",
     type: "project",
     category: "cybersecurity",
@@ -1309,6 +1312,7 @@ const entries: CatalogItem[] = [
   },
   {
     id: "attck-tagger",
+    heroScene: "matrix",
     title: "attck-tagger",
     type: "project",
     category: "cybersecurity",

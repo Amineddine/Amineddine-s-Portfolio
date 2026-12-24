@@ -40,7 +40,7 @@ const META: Record<
   curious: {
     title: "Get to Know Amineddine Znin — Developer in Marrakech",
     description:
-      "The plain-language story: riad, desert-camp and road-trip websites, a trading-prep Telegram bot and security tools that catch the weird stuff.",
+      "The plain-language story: websites for a film company, a kitesurf school and more, a trading-prep Telegram bot and security tools that catch the weird stuff.",
   },
 };
 

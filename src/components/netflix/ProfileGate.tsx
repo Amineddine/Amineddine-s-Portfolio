@@ -218,14 +218,14 @@ function GateLinks() {
   const links =
     locale === "fr"
       ? [
+          { label: "Un site pour votre entreprise", href: "/fr/creation-site-web-entreprise" },
+          { label: "Les bandes-annonces", href: "/watch" },
           { label: "Développeur web à Marrakech", href: "/fr" },
-          { label: "Site web pour riad et hôtel", href: "/fr/creation-site-web-riad-hotel" },
-          { label: "Site web pour agence de voyage", href: "/fr/site-web-agence-de-voyage" },
         ]
       : [
-          { label: "Websites for riads & hotels", href: "/websites-for-riads-and-hotels" },
-          { label: "Websites for tour operators", href: "/websites-for-tour-operators" },
-          { label: "Développeur web à Marrakech", href: "/fr" },
+          { label: "A website for your business", href: "/websites-for-businesses" },
+          { label: "Watch the trailers", href: "/watch" },
+          { label: "Read the blog", href: "/blog" },
         ];
   return (
     <nav
@@ -236,7 +236,6 @@ function GateLinks() {
         <Link
           key={link.href}
           href={link.href}
-          hrefLang={link.href.startsWith("/fr") && locale !== "fr" ? "fr" : undefined}
           className="transition-colors hover:text-white"
         >
           {link.label}

@@ -775,17 +775,17 @@ export const catalogFr: Record<string, Partial<Record<Persona, FrCopy>>> = {
   "mahal-productions": {
     recruiter: {
       blurb:
-        "Le site de Mahal Productions, société de services de production agréée CCM fondée en 1998, basée à Marrakech et Casablanca. Il expose tout ce dont une équipe internationale a besoin pour tourner au Maroc — autorisations de tournage, douane carnet ATA, équipes, repérages, casting, logistique et le remboursement de 30 % — et en fait un parcours clair vers la prise de contact.",
+        "Une refonte complète pour Mahal Productions, société de services de production agréée CCM, active au Maroc depuis 1998. Le site s'ouvre derrière un décor de cinéma et montre ce que fait vraiment l'entreprise : autorisations, douane, équipes, repérages, matériel et logistique. Un calculateur estime ensuite la part du budget que le Maroc pourrait rembourser, le chiffre que tout producteur veut connaître en premier.",
       cta: "Voir le site",
     },
     developer: {
       blurb:
-        "React + Vite. Architecture de l'information calquée sur la check-list d'un producteur — autorisations, carnet ATA, équipes, repérages, casting, logistique, remboursement de 30 % — chaque point lisible d'un coup d'œil. La section « Shot here » présente les crédits d'équipe du fondateur, explicitement en tant que crédits personnels et non comme des titres Mahal.",
+        "Refonte de React + Vite vers Next.js. Un récit au scroll part d'un vrai décor et en fait le tour, suivi des services avec le détail à portée de clic. Le calculateur applique les règles publiées du CCM à une dépense en dirhams et à un nombre de jours, et précise que le résultat est indicatif. Un constructeur de décors transforme n'importe quel lieu saisi en plateau de tournage.",
       cta: "Voir le site",
     },
     curious: {
       blurb:
-        "Un site pour une société qui aide les productions internationales à tourner au Maroc depuis 1998 — autorisations, paperasse douanière, équipes, décors, tout. La section « Shot here » liste les films sur lesquels le fondateur a personnellement travaillé (crédits personnels, pas ceux de la société).",
+        "Quand un film a besoin de Jérusalem ou de Mogadiscio, c'est souvent le Maroc. Cette société gère tout ce qu'il y a derrière : autorisations, camions, équipes, repas. Le site commence sur un célèbre faux mur et vous montre ce qui le fait tenir. Tapez un lieu, même Mars, et il le construit en décor de film.",
       cta: "Y jeter un œil",
     },
   },

@@ -10,7 +10,7 @@ import { itemCopy, personaText, t } from "@/data/i18n";
 import type { CatalogItem, Persona } from "@/lib/types";
 import AzMark from "@/components/brand/AzMark";
 import PosterWall from "./PosterWall";
-import KiteScene from "./KiteScene";
+import HeroScene from "./HeroScene";
 import { Picture } from "./PlaceholderArt";
 import { PlayIcon, InfoIcon } from "./icons";
 import { EASE_OUT } from "@/lib/motion";
@@ -87,8 +87,8 @@ export default function Billboard() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.9 }}
             >
-              {current.heroScene === "kite" ? (
-                <KiteScene host={sectionRef} playing={visible && !paused} still={Boolean(reduce)} />
+              {current.heroScene ? (
+                <HeroScene scene={current.heroScene} host={sectionRef} playing={visible && !paused} still={Boolean(reduce)} />
               ) : (
                 <Picture
                   src={(current.heroArt ?? current.banner)!}
@@ -131,10 +131,10 @@ export default function Billboard() {
 
       {/* rotation controls */}
       <div className="absolute bottom-[4.5vh] right-4 z-10 flex items-center gap-3 md:right-[clamp(1rem,4vw,3.75rem)]">
-        {!reduce && current?.heroScene === "kite" && (
+        {!reduce && current?.heroScene && (
           <p className="pointer-events-none mr-1 hidden text-sm text-white/85 sm:block">
-            <span className="[@media(hover:none)]:hidden">{strings.kiteHint.pointer}</span>
-            <span className="[@media(hover:hover)]:hidden">{strings.kiteHint.touch}</span>
+            <span className="[@media(hover:none)]:hidden">{strings.sceneHint[current.heroScene]}</span>
+            <span className="[@media(hover:hover)]:hidden">{strings.tapHint}</span>
           </p>
         )}
         {!reduce && (

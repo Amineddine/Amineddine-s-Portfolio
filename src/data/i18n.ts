@@ -51,7 +51,8 @@ interface UIStrings {
   listMessage: (list: string) => string;
   skip: string;
   playTrailers: string;
-  kiteHint: { pointer: string; touch: string };
+  sceneHint: Record<NonNullable<CatalogItem["heroScene"]>, string>;
+  tapHint: string;
   still: { heading: string; text: string; keep: string; write: string };
   watch: {
     back: string;
@@ -128,7 +129,14 @@ const en: UIStrings = {
     `Hi Amineddine! Here's my list from your portfolio. I really like these:\n\n${list}\n\nI'd love something in the same spirit. Can we talk?`,
   skip: "Skip",
   playTrailers: "Play all trailers",
-  kiteHint: { pointer: "Move to fly the kite, click to jump", touch: "Tap to jump" },
+  sceneHint: {
+    kite: "Move to fly the kite, click to jump",
+    phantom: "Move the phantom, click to stop every secret",
+    market: "Move your risk limit, click for bad news",
+    rules: "Stir the rules, click to pack them",
+    matrix: "Move to scan, click to sweep the matrix",
+  },
+  tapHint: "Tap to play",
   still: {
     heading: "Are you still watching?",
     text: "If something here caught your eye, I'd love to hear which one.",
@@ -221,7 +229,14 @@ const fr: UIStrings = {
     `Bonjour Amineddine ! Voici ma liste depuis votre portfolio. J'aime beaucoup ces projets :\n\n${list}\n\nJ'aimerais quelque chose dans le même esprit. On en parle ?`,
   skip: "Passer",
   playTrailers: "Lire les bandes-annonces",
-  kiteHint: { pointer: "Bougez pour piloter l'aile, cliquez pour sauter", touch: "Touchez pour sauter" },
+  sceneHint: {
+    kite: "Bougez pour piloter l'aile, cliquez pour sauter",
+    phantom: "Déplacez le fantôme, cliquez pour bloquer tous les secrets",
+    market: "Déplacez votre limite de risque, cliquez pour une mauvaise nouvelle",
+    rules: "Remuez les règles, cliquez pour les assembler",
+    matrix: "Bougez pour scanner, cliquez pour balayer la matrice",
+  },
+  tapHint: "Touchez pour jouer",
   still: {
     heading: "Vous êtes toujours là ?",
     text: "Si un projet vous a plu, dites-moi lequel, ça m'intéresse.",

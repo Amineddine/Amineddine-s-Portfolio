@@ -150,7 +150,7 @@ function HomeNarration() {
     {
       heading: "Web & product development",
       intro:
-        "Client websites and product builds, most for hospitality, travel, education and creative brands in Marrakech, Casablanca and wider Morocco.",
+        "Client websites and product builds, for film, education, sport, finance, hospitality, travel and creative brands, in Morocco and beyond.",
       items: projects.filter((i) => i.category === "web"),
     },
     {
@@ -202,8 +202,11 @@ function HomeNarration() {
         </section>
       ))}
 
-      <h2>Websites for Moroccan businesses</h2>
+      <h2>Websites for businesses</h2>
       <ul>
+        <li>
+          <Link href="/websites-for-businesses">Websites, AI automation and security for businesses in any field</Link>
+        </li>
         <li>
           <Link href="/websites-for-riads-and-hotels">Websites for riads, hotels &amp; desert camps</Link>
         </li>

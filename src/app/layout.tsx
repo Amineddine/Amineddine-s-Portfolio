@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Amineddine Znin — Web Developer in Marrakech, Morocco",
   description:
-    "Freelance web developer in Marrakech, Morocco: Next.js websites for riads, hotels and tour operators, plus cybersecurity and AI-automation work.",
+    "Websites, AI automation and security for businesses that want to look better, sell more and run smoother. Freelance developer in Marrakech, working worldwide.",
   keywords: [
     "Amineddine Znin",
     "software developer Morocco",

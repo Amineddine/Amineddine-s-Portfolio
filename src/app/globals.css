@@ -637,34 +637,3 @@ body {
     opacity: 0.5;
   }
 }
-
-/* ───────────────────────────────────────────────────────────────────────────
-   CINEMA — curtains and the rows of seats
-   ─────────────────────────────────────────────────────────────────────────── */
-.cinema-curtain {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 51%;
-  background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 22%, transparent 70%, rgba(0, 0, 0, 0.7)),
-    repeating-linear-gradient(
-      90deg,
-      #4d0307 0,
-      #a30811 2.2vw,
-      #e50914 3.4vw,
-      #8a060d 4.8vw,
-      #4d0307 6.4vw
-    );
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
-}
-.cinema-seats {
-  position: absolute;
-  inset: auto -4% 0;
-  height: 26svh;
-  transform-origin: 50% 100%;
-  pointer-events: none;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='130'%3E%3Cpath d='M12 130V44Q12 14 42 14H108Q138 14 138 44V130Z' fill='%23070304'/%3E%3Cpath d='M12 60V44Q12 14 42 14H108Q138 14 138 44V60' fill='none' stroke='%23e50914' stroke-opacity='.55' stroke-width='2'/%3E%3C/svg%3E") 75px 100% / 150px 130px repeat-x,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='150'%3E%3Cpath d='M9 150V34Q9 10 32 10H78Q101 10 101 34V150Z' fill='%23120507'/%3E%3Cpath d='M9 46V34Q9 10 32 10H78Q101 10 101 34V46' fill='none' stroke='%23ff5a4a' stroke-opacity='.5' stroke-width='1.6'/%3E%3C/svg%3E") 0 100% / 110px 175px repeat-x;
-}

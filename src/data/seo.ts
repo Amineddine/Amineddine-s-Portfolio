@@ -144,11 +144,11 @@ export const TITLE_SEO: Record<string, TitleSeo> = {
   "mahal-productions": {
     title: "Mahal Productions — Film Production Services Website, Morocco",
     description:
-      "Website for Mahal Productions, a film production-services company in Marrakech and Casablanca: permits, customs, crew and locations for shoots in Morocco.",
+      "Website for Mahal Productions, a film production-services company in Marrakech and Casablanca: an interactive story and a rebate calculator for shoots in Morocco.",
     fr: {
       title: "Mahal Productions — Site web de production audiovisuelle au Maroc",
       description:
-        "Site de Mahal Productions, services de production à Marrakech et Casablanca : autorisations de tournage, douane, équipes et repérages au Maroc.",
+        "Site de Mahal Productions, services de production à Marrakech et Casablanca : récit interactif et calculateur de remboursement pour tourner au Maroc.",
     },
   },
   "groupe-scolaire-badry": {

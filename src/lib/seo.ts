@@ -40,7 +40,7 @@ const ADDRESS = {
 
 /** Third-person entity description — the quotable summary for AI engines. */
 export const PERSON_DESCRIPTION =
-  "Amineddine Znin is a software developer, freelancer and cybersecurity builder based in Marrakech, Morocco, available for work globally. He builds production websites and creative web experiences with Next.js, React and TypeScript, and security & detection-engineering tooling with Python, MITRE ATT&CK and Sigma. He also builds AI-automation systems for businesses.";
+  "Amineddine Znin is a software developer, freelancer and cybersecurity builder based in Marrakech, Morocco, available for work globally. He helps businesses win customers with production websites and creative web experiences built with Next.js, React and TypeScript, and security & detection-engineering tooling with Python, MITRE ATT&CK and Sigma. He also builds AI-automation systems for businesses.";
 
 /** Topics the entity is knowledgeable about (drives Person.knowsAbout). */
 export const KNOWS_ABOUT = [
@@ -103,6 +103,7 @@ export function personSchema() {
 
 /** The services on offer — each with the page that describes it. */
 export const SERVICES = [
+  { name: "Website design & development for businesses", url: "/websites-for-businesses" },
   {
     name: "Website design & development for riads, hotels and desert camps",
     url: "/websites-for-riads-and-hotels",
@@ -127,7 +128,7 @@ export function professionalServiceSchema() {
     name: "Amineddine Znin — Web Development, Cybersecurity & AI Automation",
     alternateName: "Amineddine Znin",
     description:
-      "Freelance web developer in Marrakech, Morocco: fast, multilingual websites for riads, hotels, tour operators and local businesses, plus cybersecurity and AI-automation work.",
+      "Freelance web developer in Marrakech, Morocco: websites that help businesses win customers, plus AI automation and cybersecurity. Clients in film, education, hospitality, travel, sport and finance.",
     url: `${SITE_URL}/`,
     image: abs(OG_IMAGE),
     logo: abs("/favicons/android-chrome-512x512.png"),

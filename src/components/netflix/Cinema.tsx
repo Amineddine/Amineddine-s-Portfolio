@@ -8,11 +8,11 @@ import { t } from "@/data/i18n";
 import { trailerItems } from "@/data/trailers";
 import { scrollToId } from "@/lib/scroll";
 import { Picture } from "./PlaceholderArt";
+import AzPortal from "./AzPortal";
 import PreviewVideo from "./PreviewVideo";
 import { ExternalIcon, InfoIcon } from "./icons";
 
-// Scroll-driven cinema: the curtains part, the camera passes over the seats and
-// into the screen, and the newest sites play full-bleed, one per stretch of
+// Scroll-driven premiere: the camera goes through the AZ mark (AzPortal), and the newest sites play full-bleed, one per stretch of
 // scroll. On phones each film is the site's own mobile page, scrolled by you.
 const FILMS = trailerItems.slice(0, 4);
 const FILMS_FROM = 0.34;
@@ -61,14 +61,7 @@ export default function Cinema({ nextId }: { /** where "Skip" lands */ nextId: s
     };
   }, [reduce, progress, filmPan]);
 
-  const curtainL = useTransform(progress, [0.01, 0.17], ["0%", "-92%"]);
-  const curtainR = useTransform(progress, [0.01, 0.17], ["0%", "92%"]);
-  const curtainOut = useTransform(progress, [0.2, 0.32], [1, 0]);
-  const heading = useTransform(progress, [0, 0.07], [1, 0]);
-  const scale = useTransform(progress, [0.08, 0.32], [0.5, 1]);
-  const screenY = useTransform(progress, [0.08, 0.32], ["-10%", "0%"]);
-  const seatsY = useTransform(progress, [0.08, 0.32], ["0%", "240%"]);
-  const seatsScale = useTransform(progress, [0.08, 0.32], [1, 2.1]);
+  const scale = useTransform(progress, [0.05, 0.36], [1.22, 1]);
   const pan = useTransform(filmPan, (v) => `translateY(-${v}%)`);
 
   if (reduce) return null;
@@ -77,10 +70,7 @@ export default function Cinema({ nextId }: { /** where "Skip" lands */ nextId: s
   return (
     <section ref={sectionRef} className="relative h-[460svh]" aria-label={strings.nowShowing}>
       <div className="sticky top-0 h-[100svh] overflow-hidden bg-black">
-        {/* light from the screen, falling into the room */}
-        <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_42%,rgba(229,9,20,0.34),transparent_75%)]" />
-
-        <motion.div className="absolute inset-0 overflow-hidden bg-black shadow-[0_0_140px_rgba(255,235,215,0.28)]" style={{ scale, y: screenY }}>
+        <motion.div className="absolute inset-0 overflow-hidden bg-black" style={{ scale }}>
           <AnimatePresence initial={false}>
             <motion.div
               key={item.id}
@@ -107,20 +97,7 @@ export default function Cinema({ nextId }: { /** where "Skip" lands */ nextId: s
           </AnimatePresence>
         </motion.div>
 
-        <motion.div
-          aria-hidden
-          className="cinema-seats"
-          style={{ y: seatsY, scale: seatsScale }}
-        />
-
-        <motion.div aria-hidden className="cinema-curtain left-0" style={{ x: curtainL, opacity: curtainOut }} />
-        <motion.div aria-hidden className="cinema-curtain right-0" style={{ x: curtainR, opacity: curtainOut }} />
-        <motion.h2
-          className="pointer-events-none absolute inset-0 flex items-center justify-center px-4 text-center font-display text-[clamp(4rem,15vw,15rem)] uppercase leading-[0.85] text-white [text-shadow:0_6px_40px_rgba(0,0,0,0.6)]"
-          style={{ opacity: heading }}
-        >
-          {strings.nowShowing}
-        </motion.h2>
+        <AzPortal progress={progress} />
 
         {/* the film's billing */}
         <AnimatePresence mode="wait">

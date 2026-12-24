@@ -4,7 +4,7 @@ import type { Locale } from "./i18n";
 // (riads & hotels, tour operators), each in EN and FR with hreflang pairs. Same
 // streaming identity as the rest of the site — a backdrop hero, then rows of
 // real titles that open the usual detail view.
-export type LandingKey = "fr-home" | "hospitality" | "travel";
+export type LandingKey = "fr-home" | "business" | "hospitality" | "travel";
 
 export interface LandingFeature {
   title: string;
@@ -38,6 +38,15 @@ export interface LandingContent {
 }
 
 const MAIL = "mailto:amineeddine006@gmail.com";
+const BUSINESS_IDS = [
+  "mahal-productions",
+  "kite-fun-morocco",
+  "weframe-media",
+  "groupe-scolaire-badry",
+  "moroccan-mirage",
+  "riad-jabador",
+  "idol-trans",
+];
 const HOSPITALITY_IDS = ["riad-jabador", "palais-andara", "tawada-desert-camp", "the-seven-saints", "gogestion"];
 const TRAVEL_IDS = [
   "kite-fun-morocco",
@@ -58,16 +67,21 @@ export const LANDINGS: Record<`${LandingKey}:${Locale}`, LandingContent | undefi
     alternate: { locale: "en", path: "/" },
     metaTitle: "Développeur web à Marrakech — Création de sites web au Maroc",
     metaDescription:
-      "Amineddine Znin, développeur web freelance à Marrakech : sites rapides pour riads, hôtels, agences de voyage et entreprises au Maroc, en Next.js.",
+      "Amineddine Znin, développeur web freelance à Marrakech : des sites qui aident les entreprises de tous secteurs à gagner des clients, en Next.js.",
     eyebrow: "Développeur web freelance · Marrakech",
     h1: "Développeur web à Marrakech",
     intro:
-      "Je crée des sites web rapides et soignés pour les entreprises marocaines : riads, hôtels, camps du désert, agences de voyage, transport touristique, écoles et studios. Côté technique, Next.js, React et TypeScript ; côté clients, des sites qui donnent envie de réserver et qu'on trouve sur Google. Je développe aussi des outils de cybersécurité et d'automatisation IA.",
+      "Je crée des sites web rapides et soignés pour les entreprises de tous secteurs : cinéma, éducation, sport, finance, hôtellerie, voyage et services. Côté technique, Next.js, React et TypeScript ; côté clients, des sites qui donnent envie de réserver et qu'on trouve sur Google. Je développe aussi des outils de cybersécurité et d'automatisation IA.",
     backdropId: "moroccan-mirage",
     primaryCta: { label: "Voir les réalisations", href: "#realisations" },
     secondaryCta: { label: "Demander un devis", href: `${MAIL}?subject=Projet%20de%20site%20web` },
     featuresHeading: "Ce que je fais",
     features: [
+      {
+        title: "Sites pour entreprises",
+        text: "Un site à la hauteur de votre travail, dans tous les secteurs, qui transforme les visiteurs en clients.",
+        href: "/fr/creation-site-web-entreprise",
+      },
       {
         title: "Sites pour riads, hôtels et camps",
         text: "Réservation directe, site bilingue ou trilingue, galeries et expériences : des sites qui vendent le séjour, rapides sur mobile.",
@@ -101,6 +115,93 @@ export const LANDINGS: Record<`${LandingKey}:${Locale}`, LandingContent | undefi
       { label: "Site web pour agence de voyage", href: "/fr/site-web-agence-de-voyage" },
       { label: "English", href: "/" },
     ],
+  },
+
+  "business:en": {
+    key: "business",
+    locale: "en",
+    path: "/websites-for-businesses",
+    alternate: { locale: "fr", path: "/fr/creation-site-web-entreprise" },
+    metaTitle: "Websites for Businesses That Want More — Amineddine Znin",
+    metaDescription:
+      "Websites, AI automation and security for businesses in any field. Designed to make you look as good as you are, and to turn visitors into customers.",
+    eyebrow: "Websites for businesses, any field",
+    h1: "Look as good as you are",
+    intro:
+      "Most businesses are better than their website. I close that gap: I find what makes customers choose you, put it on the first screen, and make the next step easy, whether that's a call, a booking or a quote. A film company, a school, a kitesurf school, a trader and a video studio have all trusted me with theirs.",
+    backdropId: "mahal-productions",
+    primaryCta: { label: "See the work", href: "#work" },
+    secondaryCta: { label: "Tell me about your business", href: `${MAIL}?subject=Website%20for%20my%20business` },
+    featuresHeading: "What I can do for you",
+    features: [
+      { title: "A website people remember", text: "Designed around your business, never from a template. Kite Fun's rider jumps through the sun as you scroll." },
+      { title: "Visitors who get in touch", text: "One clear next step on every page: WhatsApp, a booking, a quote. The message can even be written for them." },
+      { title: "Tools that do the selling", text: "Mahal Productions shows producers what their shoot could get back before they send an email. What number do your customers want to know?" },
+      { title: "Found on Google and by AI", text: "Fast pages, clear titles and structured data, so search engines and AI assistants can understand and recommend you." },
+      { title: "Less busywork", text: "AI automation for the repetitive part of your week: reports, replies, data entry.", href: "/title/automate" },
+      { title: "Built to be trusted", text: "I also build security tools, so protecting your site and your customers' data is part of the job.", href: "/title/mcphantom" },
+    ],
+    rows: [
+      { title: "Different businesses, same care", ids: BUSINESS_IDS },
+      { title: "Tools and automation", ids: ["automate", "wfm-management", "mnq-trading-assistant", "mcphantom"] },
+    ],
+    stepsHeading: "How it works",
+    steps: [
+      { title: "Tell me about the business", text: "What you sell, who buys it, and why they pick you over the others." },
+      { title: "Plan and quote", text: "What the site should say and do, with a clear price, before any design starts." },
+      { title: "Design and build", text: "A private link you can open on your phone and comment on at every step." },
+      { title: "Launch", text: "Online on your domain, ready for Google, with your enquiries coming in where you want them." },
+    ],
+    crossLinks: [
+      { label: "For riads & hotels", href: "/websites-for-riads-and-hotels" },
+      { label: "For tour operators", href: "/websites-for-tour-operators" },
+      { label: "Watch the trailers", href: "/watch" },
+      { label: "Version française", href: "/fr/creation-site-web-entreprise" },
+    ],
+    service: { name: "Website design & development for businesses", serviceType: "Web design and development" },
+  },
+  "business:fr": {
+    key: "business",
+    locale: "fr",
+    path: "/fr/creation-site-web-entreprise",
+    alternate: { locale: "en", path: "/websites-for-businesses" },
+    metaTitle: "Création de site web pour entreprise au Maroc — Amineddine Znin",
+    metaDescription:
+      "Sites web, automatisation IA et sécurité pour les entreprises de tous secteurs. Un site à la hauteur de votre travail, qui transforme les visiteurs en clients.",
+    eyebrow: "Sites web pour entreprises, tous secteurs",
+    h1: "Un site à votre hauteur",
+    intro:
+      "La plupart des entreprises valent mieux que leur site. Je comble cet écart : je trouve ce qui fait que vos clients vous choisissent, je le mets au premier écran, et je rends la suite facile, qu'il s'agisse d'un appel, d'une réservation ou d'un devis. Une société de production, une école, une école de kitesurf, un trader et un studio vidéo m'ont déjà confié le leur.",
+    backdropId: "mahal-productions",
+    primaryCta: { label: "Voir les réalisations", href: "#realisations" },
+    secondaryCta: { label: "Parlez-moi de votre entreprise", href: `${MAIL}?subject=Site%20web%20pour%20mon%20entreprise` },
+    featuresHeading: "Ce que je peux faire pour vous",
+    features: [
+      { title: "Un site dont on se souvient", text: "Conçu autour de votre entreprise, jamais à partir d'un modèle. Chez Kite Fun, un rider saute à travers le soleil au fil du scroll." },
+      { title: "Des visiteurs qui vous contactent", text: "Une étape claire sur chaque page : WhatsApp, réservation ou devis. Le message peut même être rédigé pour eux." },
+      { title: "Des outils qui vendent", text: "Mahal Productions montre aux producteurs ce que leur tournage pourrait récupérer avant le premier e-mail. Quel chiffre vos clients veulent-ils connaître ?" },
+      { title: "Visible sur Google et les IA", text: "Pages rapides, titres clairs et données structurées, pour que moteurs de recherche et assistants IA vous comprennent et vous recommandent." },
+      { title: "Moins de tâches répétitives", text: "L'automatisation IA pour ce qui se répète chaque semaine : rapports, réponses, saisie.", href: "/title/automate" },
+      { title: "Digne de confiance", text: "Je crée aussi des outils de sécurité : protéger votre site et les données de vos clients fait partie du travail.", href: "/title/mcphantom" },
+    ],
+    rows: [
+      { title: "Des métiers différents, le même soin", ids: BUSINESS_IDS },
+      { title: "Outils et automatisation", ids: ["automate", "wfm-management", "mnq-trading-assistant", "mcphantom"] },
+    ],
+    stepsHeading: "Comment ça se passe",
+    steps: [
+      { title: "Parlez-moi de l'entreprise", text: "Ce que vous vendez, à qui, et pourquoi on vous choisit." },
+      { title: "Plan et devis", text: "Ce que le site doit dire et faire, avec un prix clair, avant tout design." },
+      { title: "Design et développement", text: "Un lien privé à ouvrir sur votre téléphone et à commenter à chaque étape." },
+      { title: "Mise en ligne", text: "Sur votre domaine, prêt pour Google, avec les demandes qui arrivent là où vous le voulez." },
+    ],
+    crossLinks: [
+      { label: "Pour riads et hôtels", href: "/fr/creation-site-web-riad-hotel" },
+      { label: "Pour agences de voyage", href: "/fr/site-web-agence-de-voyage" },
+      { label: "Développeur web à Marrakech", href: "/fr" },
+      { label: "English", href: "/websites-for-businesses" },
+    ],
+    service: { name: "Création de sites web pour entreprises", serviceType: "Conception et développement web" },
   },
 
   "hospitality:en": {

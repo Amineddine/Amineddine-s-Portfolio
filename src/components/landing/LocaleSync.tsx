@@ -10,12 +10,13 @@ import type { Locale } from "@/data/i18n";
  * page text, and mark <html lang> for assistive tech and translation prompts.
  */
 export default function LocaleSync({ locale }: { locale: Locale }) {
-  const { locale: current, setLocale } = usePersona();
+  const { setLocale } = usePersona();
   useEffect(() => {
-    if (current !== locale) setLocale(locale);
-    // only on arrival; the visitor can still switch afterwards
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [locale]);
+    // Always, even when it looks unchanged: on a fresh load this runs before the
+    // provider reads the saved language, which would otherwise win.
+    // Only on arrival; the visitor can still switch afterwards.
+    setLocale(locale);
+  }, [locale, setLocale]);
   useEffect(() => {
     const root = document.documentElement;
     const prev = root.lang;
