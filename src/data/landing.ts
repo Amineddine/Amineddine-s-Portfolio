@@ -40,6 +40,7 @@ export interface LandingContent {
 const MAIL = "mailto:amineeddine006@gmail.com";
 const HOSPITALITY_IDS = ["riad-jabador", "palais-andara", "tawada-desert-camp", "the-seven-saints", "gogestion"];
 const TRAVEL_IDS = [
+  "kite-fun-morocco",
   "idol-trans",
   "morocco-travel-4x4",
   "moroccan-mirage",

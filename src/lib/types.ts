@@ -84,6 +84,8 @@ export interface CatalogItem {
   banner?: string;
   /** billboard spotlight background (falls back to banner) — art without baked-in text */
   heroArt?: string;
+  /** a live-drawn billboard scene, used instead of heroArt/banner in the spotlight */
+  heroScene?: "kite";
   /** looping video used as the detail-modal banner (takes precedence over banner) */
   video?: string;
   /** a demo clip shown under "Trailers & More" in the detail modal */

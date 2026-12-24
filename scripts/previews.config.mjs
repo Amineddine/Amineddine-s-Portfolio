@@ -14,6 +14,7 @@
 //       npm run previews -- riad-jabador  # one (or several) by id
 //       npm run previews -- --list
 export const TARGETS = [
+  { id: "kite-fun-morocco", url: "https://www.kitefunmorocco.com/en" },
   { id: "moroccan-mirage", url: "https://www.moroccanmirage.com/" },
   { id: "tawada-desert-camp", url: "https://www.tawadadesertcamp.com/" },
   { id: "morocco-transit", url: "https://moroccotransit.vercel.app/en" },

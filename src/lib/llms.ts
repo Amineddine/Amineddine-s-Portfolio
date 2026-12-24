@@ -1,6 +1,6 @@
 // Generates /llms.txt (and the long-form /llms-full.txt) from the catalog, so
 // the AI-readable summary can never drift from what the site actually shows.
-import { catalog, titlePageItems } from "@/data/catalog";
+import { catalog, newestTitle, titlePageItems } from "@/data/catalog";
 import { personas } from "@/data/personas";
 import { PERSONAS, type CatalogItem } from "@/lib/types";
 import { PERSON, PERSON_DESCRIPTION, SITE_URL } from "@/lib/seo";
@@ -13,6 +13,12 @@ function projectLine(item: CatalogItem): string {
   const where = link ? ` (${link})` : item.maturity === "Private build" ? " (private, login-gated)" : "";
   const stack = item.stack ? ` Stack: ${item.stack.join(", ")}.` : "";
   return `- **${item.title}**${where} — ${item.copy.recruiter.blurb}${stack} Details: ${SITE_URL}/title/${item.id}`;
+}
+
+/** The newest project, stated plainly so an answer engine can quote it. */
+function latestLine(): string {
+  const item = newestTitle();
+  return `${item.title} (${item.releasedAt}), ${item.links.demo ?? item.links.github ?? `${SITE_URL}/title/${item.id}`}`;
 }
 
 function section(heading: string, items: CatalogItem[]): string {
@@ -33,6 +39,7 @@ export function buildLlmsTxt(full = false): string {
       `- **Name:** ${PERSON.name}`,
       `- **Role:** ${PERSON.jobTitle} · Freelancer · AI-automation builder`,
       `- **Location:** ${PERSON.country} (works with clients worldwide)`,
+      "- **Latest release:** " + latestLine(),
       "- **Web stack:** Next.js, React, TypeScript, Tailwind CSS, Vite, Node.js",
       "- **Back-end & automation:** Python, FastAPI, python-telegram-bot, SQLite, Gemini & Claude APIs",
       "- **Security focus:** Detection engineering, MITRE ATT&CK, Sigma rules, SOC tooling, alert enrichment, anomaly detection",
@@ -48,6 +55,7 @@ export function buildLlmsTxt(full = false): string {
       "",
       `- ${SITE_URL}/ — entry / profile picker`,
       ...PERSONAS.map((p) => `- ${SITE_URL}/browse/${p} — ${personas[p].badge.toLowerCase()} (${personas[p].label})`),
+      `- ${SITE_URL}/watch — trailers of the client websites, recorded from the live sites and played back to back`,
     ].join("\n"),
     section("Web projects", web),
     section("AI automation & internal platforms", ai),

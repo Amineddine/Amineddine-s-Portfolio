@@ -1,8 +1,10 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { personaList } from "@/data/personas";
+import PosterWall from "./PosterWall";
 import { usePersona } from "@/context/PersonaContext";
 import { t, personaLabel, personaBadge, LOCALES, localeName } from "@/data/i18n";
 import type { Persona } from "@/lib/types";
@@ -73,7 +75,7 @@ function LanguageButton() {
       type="button"
       onClick={() => setLocale(next)}
       lang={next}
-      className="border border-[#808080] px-6 py-2 text-sm uppercase tracking-[0.18em] text-[#b3b3b3] transition-colors duration-200 hover:border-white hover:text-white sm:text-base"
+      className="border border-[#a0a0a0] px-6 py-2 text-sm uppercase tracking-[0.18em] text-[#dcdcdc] transition-colors duration-200 hover:border-white hover:text-white sm:text-base"
       aria-label={`${localeName[next]} — switch language`}
     >
       {localeName[next]}
@@ -93,13 +95,29 @@ export default function ProfileGate({
   const { locale } = usePersona();
   const strings = t(locale);
   const title = heading ?? strings.gateHeading;
+  const reduce = useReducedMotion();
+  // the chosen avatar glides to the middle and loads, as the rest drops away
+  const [picked, setPicked] = useState<{ id: Persona; rect: DOMRect } | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const pick = (id: Persona, button: HTMLElement) => {
+    if (picked) return;
+    const avatar = button.querySelector("[data-avatar]");
+    if (compact || reduce || !avatar) return onPick(id);
+    setPicked({ id, rect: avatar.getBoundingClientRect() });
+    timer.current = setTimeout(() => onPick(id), 950);
+  };
 
   return (
     <div
-      className={`relative flex w-full flex-col items-center justify-center bg-[var(--nf-bg)] px-4 ${
-        compact ? "py-10" : "min-h-[100dvh]"
+      data-picked={picked ? "" : undefined}
+      className={`gate relative isolate flex w-full flex-col items-center justify-center bg-[var(--nf-bg)] px-4 ${
+        compact ? "py-10" : "min-h-[100dvh] overflow-hidden"
       }`}
     >
+      {!compact && <PosterWall variant="gate" rush={Boolean(picked)} />}
+      {picked && <ProfileLoading {...picked} />}
       {!compact && (
         <span
           aria-hidden
@@ -128,11 +146,12 @@ export default function ProfileGate({
           <motion.li key={p.id} variants={tileIn}>
             <button
               type="button"
-              onClick={() => onPick(p.id)}
+              onClick={(e) => pick(p.id, e.currentTarget)}
               className="group flex w-[clamp(6rem,10vw,12.5rem)] flex-col items-center outline-none"
               aria-label={`${personaLabel(p.id, locale)} — ${personaBadge(p.id, locale)}`}
             >
               <span
+                data-avatar
                 className="relative block aspect-square w-full overflow-hidden rounded-[4px] outline outline-[3px] outline-offset-0 outline-transparent transition-[outline-color] duration-200 group-hover:outline-white group-focus-visible:outline-white"
                 style={{
                   background: `radial-gradient(120% 100% at 30% 15%, rgba(255,255,255,0.14), transparent 60%), ${AVATAR_BG[p.id]}`,
@@ -140,7 +159,7 @@ export default function ProfileGate({
               >
                 <AvatarFace persona={p.id} />
               </span>
-              <span className="mt-[0.6em] text-[clamp(0.95rem,1.3vw,1.3rem)] text-[#808080] transition-colors duration-200 group-hover:text-white group-focus-visible:text-white">
+              <span className="mt-[0.6em] text-[clamp(0.95rem,1.3vw,1.3rem)] text-[#d0d0d0] transition-colors duration-200 group-hover:text-white group-focus-visible:text-white">
                 {personaLabel(p.id, locale)}
               </span>
             </button>
@@ -162,6 +181,37 @@ export default function ProfileGate({
   );
 }
 
+function ProfileLoading({ id, rect }: { id: Persona; rect: DOMRect }) {
+  const x = window.innerWidth / 2 - (rect.left + rect.width / 2);
+  const y = window.innerHeight * 0.42 - (rect.top + rect.height / 2);
+  return (
+    <motion.div
+      className="gate-loading fixed inset-0 z-50"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3 }}
+      role="status"
+    >
+      <span className="sr-only">{personaLabel(id, "en")}</span>
+      <motion.span
+        aria-hidden
+        className="absolute block overflow-hidden rounded-[4px]"
+        style={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height, background: AVATAR_BG[id] }}
+        initial={{ x: 0, y: 0, scale: 1 }}
+        animate={{ x, y, scale: 1.15 }}
+        transition={{ duration: 0.65, ease: EASE_OUT }}
+      >
+        <AvatarFace persona={id} />
+      </motion.span>
+      <span
+        aria-hidden
+        className="profile-ring absolute left-1/2"
+        style={{ top: `calc(42vh + ${Math.round(rect.height * 0.58 + 40)}px)` }}
+      />
+    </motion.div>
+  );
+}
+
 /** Small footer links under the gate: the service pages and the French site. */
 function GateLinks() {
   const { locale } = usePersona();
@@ -180,7 +230,7 @@ function GateLinks() {
   return (
     <nav
       aria-label="Services"
-      className="absolute inset-x-0 bottom-5 flex flex-wrap justify-center gap-x-5 gap-y-1 px-4 text-xs text-[#808080]"
+      className="absolute inset-x-0 bottom-5 flex flex-wrap justify-center gap-x-5 gap-y-1 px-4 text-xs text-[#c4c4c4]"
     >
       {links.map((link) => (
         <Link

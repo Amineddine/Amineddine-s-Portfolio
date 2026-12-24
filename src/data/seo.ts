@@ -11,6 +11,16 @@ export interface TitleSeo {
 }
 
 export const TITLE_SEO: Record<string, TitleSeo> = {
+  "kite-fun-morocco": {
+    title: "Kite Fun Morocco — Kitesurf School Website in Dakhla",
+    description:
+      "Website for Kite Fun Morocco, a kitesurf and wingfoil school in Dakhla: live wind data, open prices and WhatsApp booking, in English and French. Next.js.",
+    fr: {
+      title: "Kite Fun Morocco — Site web d'école de kitesurf à Dakhla",
+      description:
+        "Site de Kite Fun Morocco, école de kitesurf et wingfoil à Dakhla : vent en direct, prix affichés et réservation WhatsApp, en français et en anglais.",
+    },
+  },
   "idol-trans": {
     title: "IDOL TRANS — Tourism Transport & Transfer Website, Morocco",
     description:

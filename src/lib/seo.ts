@@ -334,6 +334,40 @@ export function workListSchema(items: CatalogItem[]) {
   };
 }
 
+/** The captured trailer of a live client site, as a VideoObject. */
+export function videoSchema(item: CatalogItem) {
+  const p = item.preview;
+  if (!p) return undefined;
+  return {
+    "@type": "VideoObject",
+    "@id": `${SITE_URL}/title/${item.id}#trailer`,
+    name: `${item.title} website trailer`,
+    description: item.copy.recruiter.blurb,
+    thumbnailUrl: abs(p.poster),
+    uploadDate: `${p.capturedAt}T00:00:00Z`,
+    duration: `PT${Math.round(p.duration)}S`,
+    contentUrl: abs(p.mp4),
+    encodingFormat: "video/mp4",
+    about: { "@id": projectId(item) },
+    creator: { "@id": `${SITE_URL}/#person` },
+  };
+}
+
+/** /watch: every trailer in playing order. */
+export function trailerListSchema(items: CatalogItem[]) {
+  return {
+    "@type": "ItemList",
+    "@id": `${SITE_URL}/watch#trailers`,
+    name: `Website trailers by ${PERSON.name}`,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: { "@id": `${SITE_URL}/title/${item.id}#trailer` },
+    })),
+  };
+}
+
 /** A /title/[id] page: a WebPage whose main entity is the project. */
 export function titlePageSchema(item: CatalogItem, opts: { locale?: "en" | "fr"; name?: string } = {}) {
   const locale = opts.locale ?? "en";
@@ -347,6 +381,7 @@ export function titlePageSchema(item: CatalogItem, opts: { locale?: "en" | "fr";
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": projectId(item) },
     mainEntity: { "@id": projectId(item) },
+    ...(item.preview ? { video: { "@id": `${SITE_URL}/title/${item.id}#trailer` } } : {}),
     ...(item.image ? { primaryImageOfPage: abs(item.image) } : {}),
     breadcrumb: {
       "@type": "BreadcrumbList",

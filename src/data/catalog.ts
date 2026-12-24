@@ -364,6 +364,75 @@ const entries: CatalogItem[] = [
     ],
   },
   {
+    id: "kite-fun-morocco",
+    title: "Kite Fun Morocco",
+    type: "project",
+    category: "web",
+    year: "2026",
+    releasedAt: "2026-12",
+    featured: true,
+    maturity: "Live",
+    tags: ["Kitesurf School", "Live Wind Data", "Scroll Storytelling", "EN/FR"],
+    stack: ["Next.js", "React", "Open-Meteo API", "Vercel"],
+    role: "Website design & full-stack development",
+    match: 98,
+    accent: ["#fdb515", "#0b2c4d"],
+    heroScene: "kite",
+    links: { demo: "https://www.kitefunmorocco.com" },
+    copy: {
+      recruiter: {
+        blurb:
+          "The website of a mobile kitesurf and wingfoil school in Dakhla, on Morocco's Atlantic coast. It covers lessons, gear rental, week-long stays, accommodation and excursions in English and French, with every price in euros and dirhams on the page. Tap a package and you're booking it, by WhatsApp or by form. The live wind in Dakhla is on the homepage, because that's the first thing a kitesurfer checks.",
+        cta: { label: "Visit live site", href: "https://www.kitefunmorocco.com" },
+      },
+      developer: {
+        blurb:
+          "Next.js on Vercel. Scrolling flies a cut-out rider across the hero and through a striped sun. Below it, a wind panel reads Open-Meteo, refreshed every 15 minutes, with the coming hours in knots and a field of wind streaks behind it. The Dakhla lagoon is an illustrated map built on OpenStreetMap data. EN/FR with translated slugs, package links that lead into the booking flow, and a request form that emails the school.",
+        cta: { label: "Visit live site", href: "https://www.kitefunmorocco.com" },
+      },
+      curious: {
+        blurb:
+          "Dakhla is a strip of sand between a turquoise lagoon and the Atlantic, and it's windy most of the year. Ibrahim teaches kitesurfing there out of a 4x4, going wherever the wind is good that day. Scroll his homepage and a kitesurfer jumps through the sun. Keep going and it tells you how windy it is there right now.",
+        cta: { label: "Take a look", href: "https://www.kitefunmorocco.com" },
+      },
+    },
+    episodes: [
+      {
+        title: "Catch Air",
+        synopsis: {
+          recruiter:
+            "The first screen sells the feeling before the lesson: a rider takes off over the lagoon as you scroll, with booking and prices one tap away the whole time.",
+          developer:
+            "A pinned, scroll-linked hero: the rider's poses and path follow scroll position across a layered sky, dune and sea, and the school's key facts take turns beside it.",
+          curious:
+            "You scroll, he jumps. He goes right through the sun.",
+        },
+      },
+      {
+        title: "Dakhla Wind, Right Now",
+        synopsis: {
+          recruiter:
+            "Live wind speed, direction and gusts answer the question every kitesurfer asks before booking. On a calm day the page says so, and explains that sessions are planned around the forecast.",
+          developer:
+            "Open-Meteo readings refreshed every 15 minutes, with an hourly outlook in knots, copy that changes with the conditions, and typical Dakhla values shown until the reading arrives.",
+          curious:
+            "A big number tells you how windy it is in Dakhla this minute. If it's calm, it admits it.",
+        },
+      },
+      {
+        title: "Tap a Price, Book It",
+        synopsis: {
+          recruiter:
+            "Kitesurf, wingfoil and surf packages are listed openly, by the hour, in two currencies. Each one leads straight to booking, so the school receives requests that already say what the student wants.",
+          developer:
+            "Tabbed price tables where every package links into the booking flow, with WhatsApp as the fast path and a dated, levelled request form that goes to the school by email.",
+          curious:
+            "All the prices are right there. Tap the one you like and send your dates.",
+        },
+      },
+    ],
+  },
+  {
     id: "idol-trans",
     title: "IDOL TRANS",
     type: "project",
@@ -2138,6 +2207,7 @@ export const billboardId = "about-amineddine";
 
 /** Titles that rotate through the billboard after the Cold Open reel. */
 export const spotlightIds = [
+  "kite-fun-morocco",
   "mcphantom",
   "mnq-trading-assistant",
   "sigmapack-builder",
@@ -2165,6 +2235,13 @@ export function newReleases(now: number = Date.now()): CatalogItem[] {
     .sort((a, b) => (b.releasedAt ?? "").localeCompare(a.releasedAt ?? ""));
 }
 
+/** The most recent dated project (the first in catalog order on a tie). */
+export function newestTitle(): CatalogItem {
+  return catalog
+    .filter((item) => item.releasedAt)
+    .reduce((a, b) => ((b.releasedAt ?? "") > (a.releasedAt ?? "") ? b : a));
+}
+
 // ───────────────────────────────────────────────────────────────────────────
 // ROW LAYOUT — which items appear in which row, in order. Row *titles* and the
 // *order of rows* come from the active persona; row *contents* are identical
@@ -2179,6 +2256,7 @@ export const rows: RowConfig[] = [
     itemIds: [
       "mcphantom",
       "moroccan-mirage",
+      "kite-fun-morocco",
       "mnq-trading-assistant",
       "tawada-desert-camp",
       "idol-trans",
@@ -2186,7 +2264,6 @@ export const rows: RowConfig[] = [
       "sigmapack-builder",
       "riad-jabador",
       "morocco-travel-4x4",
-      "mahal-productions",
     ],
   },
   // A curated, mixed spotlight — the best of every pillar in one shelf.
@@ -2194,6 +2271,7 @@ export const rows: RowConfig[] = [
     key: "topPicks",
     itemIds: [
       "about-amineddine",
+      "kite-fun-morocco",
       "mcphantom",
       "moroccan-mirage",
       "tawada-desert-camp",
@@ -2209,6 +2287,7 @@ export const rows: RowConfig[] = [
   {
     key: "web",
     itemIds: [
+      "kite-fun-morocco",
       "moroccan-mirage",
       "tawada-desert-camp",
       "idol-trans",
@@ -2230,6 +2309,7 @@ export const rows: RowConfig[] = [
   {
     key: "morocco",
     itemIds: [
+      "kite-fun-morocco",
       "tawada-desert-camp",
       "the-seven-saints",
       "riad-jabador",

@@ -3,6 +3,7 @@
 import { usePersona } from "@/context/PersonaContext";
 import { t } from "@/data/i18n";
 import Link from "next/link";
+import { PHONE } from "@/lib/contact";
 import { GithubIcon, ExternalIcon } from "./icons";
 
 /** Sitewide links to the service pages (crawlable, and useful for clients). */
@@ -21,8 +22,8 @@ const serviceLinks = {
 
 const contactLinks = [
   { label: "Email", value: "amineeddine006@gmail.com", href: "mailto:amineeddine006@gmail.com" },
-  { label: "Phone", value: "+212 766 171 159", href: "tel:+212766171159" },
-  { label: "Phone", value: "+212 663 375 164", href: "tel:+212663375164" },
+  { label: "Phone", value: PHONE.display, href: PHONE.tel },
+  { label: "WhatsApp", value: PHONE.display, href: PHONE.wa },
   { label: "GitHub", value: "github.com/Amineddine", href: "https://github.com/Amineddine" },
   { label: "LinkedIn", value: "amineddine-znin-z999", href: "https://www.linkedin.com/in/amineddine-znin-z999" },
 ];

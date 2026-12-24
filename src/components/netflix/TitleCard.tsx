@@ -8,14 +8,14 @@ import { itemCopy, t } from "@/data/i18n";
 import type { CatalogItem } from "@/lib/types";
 import PlaceholderArt from "./PlaceholderArt";
 import PreviewVideo from "./PreviewVideo";
+import ListButtons from "./ListButtons";
 import {
   PlayIcon,
-  PlusIcon,
-  ThumbIcon,
   ChevronDown,
   ExternalIcon,
 } from "./icons";
 import { EASE_OUT } from "@/lib/motion";
+import { setOpenOrigin } from "@/lib/origin";
 
 export const CARD_W = "clamp(150px, 42vw, 256px)";
 
@@ -88,7 +88,10 @@ export default function TitleCard({ item, rank }: { item: CatalogItem; rank?: nu
         onMouseLeave={handleLeave}
         onFocus={(e) => setFocused(e.currentTarget.matches(":focus-visible"))}
         onBlur={() => setFocused(false)}
-        onClick={() => openItem(item.id)}
+        onClick={(e) => {
+          setOpenOrigin(e.currentTarget);
+          openItem(item.id);
+        }}
         className="group relative shrink-0 overflow-hidden rounded-md bg-nf-card outline-none"
         style={{ width: CARD_W }}
       >
@@ -141,7 +144,8 @@ export default function TitleCard({ item, rank }: { item: CatalogItem; rank?: nu
                 <div className="overflow-hidden rounded-md bg-nf-card shadow-[0_20px_60px_rgba(0,0,0,0.7)] ring-1 ring-white/10">
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={(e) => {
+                      setOpenOrigin(e.currentTarget);
                       closePreview();
                       openItem(item.id);
                     }}
@@ -178,12 +182,7 @@ export default function TitleCard({ item, rank }: { item: CatalogItem; rank?: nu
                           <PlayIcon width={16} height={16} />
                         </a>
                       )}
-                      <CircleBtn label="Add to list">
-                        <PlusIcon width={15} height={15} />
-                      </CircleBtn>
-                      <CircleBtn label="Looks good">
-                        <ThumbIcon width={15} height={15} />
-                      </CircleBtn>
+                      <ListButtons item={item} />
                       {item.links.demo || item.links.github ? (
                         <a
                           href={item.links.demo ?? item.links.github}
@@ -246,24 +245,5 @@ export default function TitleCard({ item, rank }: { item: CatalogItem; rank?: nu
           document.body,
         )}
     </>
-  );
-}
-
-function CircleBtn({
-  children,
-  label,
-}: {
-  children: React.ReactNode;
-  label: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={(e) => e.stopPropagation()}
-      className="flex h-8 w-8 items-center justify-center rounded-full border border-white/40 text-white/80 transition hover:border-white hover:text-white"
-      aria-label={label}
-    >
-      {children}
-    </button>
   );
 }

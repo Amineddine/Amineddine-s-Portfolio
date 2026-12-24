@@ -18,6 +18,7 @@ import {
   personSchema,
   projectSchema,
   titlePageSchema,
+  videoSchema,
   websiteSchema,
 } from "@/lib/seo";
 
@@ -87,6 +88,7 @@ export function TitleRoute({ item, locale }: { item: CatalogItem; locale: "en" |
           websiteSchema(),
           titlePageSchema(item, { locale, name: title }),
           projectSchema(item),
+          ...(item.preview ? [videoSchema(item)!] : []),
         ])}
       />
       {locale === "fr" && <LocaleSync locale="fr" />}

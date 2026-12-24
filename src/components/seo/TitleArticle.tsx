@@ -17,6 +17,7 @@ const AUDIENCE: Record<"en" | "fr", Record<Persona, string>> = {
 
 const HOSPITALITY = new Set(["riad-jabador", "palais-andara", "tawada-desert-camp", "the-seven-saints", "gogestion"]);
 const TRAVEL = new Set([
+  "kite-fun-morocco",
   "idol-trans",
   "morocco-travel-4x4",
   "moroccan-mirage",

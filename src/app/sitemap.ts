@@ -68,6 +68,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    {
+      url: `${SITE_URL}/watch`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    },
     ...titleEntries,
     {
       url: `${SITE_URL}/blog`,

@@ -16,13 +16,14 @@
 // (the canonical locale).
 // ───────────────────────────────────────────────────────────────────────────
 import Link from "next/link";
-import { catalog, catalogById, getItem, rowsFor, billboardId } from "@/data/catalog";
+import { catalog, catalogById, getItem, newestTitle, rowsFor, billboardId } from "@/data/catalog";
 import { personas } from "@/data/personas";
 import { t } from "@/data/i18n";
 import { PERSON, PERSON_DESCRIPTION } from "@/lib/seo";
 import type { CatalogItem, Persona } from "@/lib/types";
 
 const projects = catalog.filter((i) => i.type === "project");
+const latest = newestTitle();
 const certs = catalog.filter((i) => i.type === "certification");
 
 const PROFILE_H1: Record<Persona, string> = {
@@ -179,6 +180,11 @@ function HomeNarration() {
         polish, maintainability and security-aware defaults in everything he ships.
       </p>
 
+      <h2>What is Amineddine Znin&apos;s latest project?</h2>
+      <p>
+        The latest release is <Link href={`/title/${latest.id}`}>{latest.title}</Link>. {latest.copy.recruiter.blurb}
+      </p>
+
       {groups.map((group) => (
         <section key={group.heading}>
           <h2>{group.heading}</h2>
@@ -254,7 +260,8 @@ export default function EntityContent({
         The same work is narrated three ways. Explore it as a{" "}
         <Link href="/browse/recruiter">recruiter view of Amineddine Znin</Link>, a{" "}
         <Link href="/browse/developer">developer / engineering view</Link>, or a{" "}
-        <Link href="/browse/curious">casual, plain-language view</Link>.
+        <Link href="/browse/curious">casual, plain-language view</Link>. Or{" "}
+        <Link href="/watch">watch the website trailers</Link> back to back.
       </p>
     </section>
   );

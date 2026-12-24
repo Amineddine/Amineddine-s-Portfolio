@@ -155,3 +155,59 @@ export const personaIcon = {
   terminal: TerminalIcon,
   search: SearchIcon,
 } as const;
+
+export function CheckIcon(props: IconProps) {
+  return (
+    <svg {...base(props)} strokeWidth={2.6}>
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  );
+}
+
+export function ShuffleIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M3 7h3.5c5 0 6 10 11 10H21" />
+      <path d="M3 17h3.5c1.8 0 3-1.3 4-3" />
+      <path d="M13.5 9.5c1-1.5 2.2-2.5 4-2.5H21" />
+      <path d="M18 4l3 3-3 3" />
+      <path d="M18 14l3 3-3 3" />
+    </svg>
+  );
+}
+
+export function PauseIcon(props: IconProps) {
+  return (
+    <svg {...base(props)} fill="currentColor" stroke="none">
+      <rect x="5" y="4" width="5" height="16" rx="0.6" />
+      <rect x="14" y="4" width="5" height="16" rx="0.6" />
+    </svg>
+  );
+}
+
+export function NextIcon(props: IconProps) {
+  return (
+    <svg {...base(props)} fill="currentColor" stroke="none">
+      <path d="M4 4v16l11.5-8z" />
+      <rect x="17" y="4" width="3" height="16" rx="0.6" />
+    </svg>
+  );
+}
+
+export function BackIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M20 12H4" />
+      <path d="M11 5l-7 7 7 7" />
+    </svg>
+  );
+}
+
+export function ListIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <rect x="3" y="4" width="14" height="6" rx="1" />
+      <rect x="7" y="14" width="14" height="6" rx="1" />
+    </svg>
+  );
+}

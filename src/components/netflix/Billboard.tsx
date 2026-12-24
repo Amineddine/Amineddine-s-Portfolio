@@ -1,26 +1,21 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePersona } from "@/context/PersonaContext";
 import { getItem, billboardId, isNewRelease, spotlightIds } from "@/data/catalog";
-import { MEDIA } from "@/data/media";
 import { personas } from "@/data/personas";
 import { itemCopy, personaText, t } from "@/data/i18n";
 import type { CatalogItem, Persona } from "@/lib/types";
 import AzMark from "@/components/brand/AzMark";
+import PosterWall from "./PosterWall";
+import KiteScene from "./KiteScene";
 import { Picture } from "./PlaceholderArt";
 import { PlayIcon, InfoIcon } from "./icons";
 import { EASE_OUT } from "@/lib/motion";
 
-/** The Cold Open reel — see src/remotion/ColdOpen.tsx. */
-// content-hashed paths (scripts/version-media.mjs) — never served stale
-const REEL = {
-  poster: MEDIA.reelPoster,
-  webm: MEDIA.reelWebm,
-  mp4: MEDIA.reelMp4,
-};
-const REEL_MS = 13_000;
+const WALL_MS = 11_000;
 const SLIDE_MS = 8_000;
 
 const spotlight = spotlightIds
@@ -33,7 +28,7 @@ export default function Billboard() {
   const reduce = useReducedMotion();
   const strings = t(locale);
 
-  const total = spotlight.length + 1; // slide 0 is the reel
+  const total = spotlight.length + 1; // slide 0 is the poster wall
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false); // explicit user pause (WCAG 2.2.2)
   const [held, setHeld] = useState(false); // hover / focus inside the hero
@@ -57,7 +52,7 @@ export default function Billboard() {
     if (!rotating) return;
     const timer = setTimeout(
       () => setIndex((i) => (i + 1) % total),
-      index === 0 ? REEL_MS : SLIDE_MS,
+      index === 0 ? WALL_MS : SLIDE_MS,
     );
     return () => clearTimeout(timer);
   }, [rotating, index, total]);
@@ -78,9 +73,12 @@ export default function Billboard() {
     >
       {/* background layer */}
       <div className="absolute inset-0 overflow-hidden bg-[var(--az-ink)]">
-        <ReelLayer show={index === 0} playing={index === 0 && visible} reduce={Boolean(reduce)} />
+        {/* slide 0: the whole catalogue as a moving wall */}
+        <div className="absolute inset-0 transition-opacity duration-700" style={{ opacity: index === 0 ? 1 : 0 }}>
+          <PosterWall variant="hero" live moving={index === 0 && visible && !paused} />
+        </div>
         <AnimatePresence initial={false}>
-          {(current?.heroArt ?? current?.banner) && current && (
+          {current && (current.heroScene || current.heroArt || current.banner) && (
             <motion.div
               key={current.id}
               className="absolute inset-0"
@@ -89,16 +87,20 @@ export default function Billboard() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.9 }}
             >
-              <Picture
-                src={(current.heroArt ?? current.banner)!}
-                alt=""
-                variant="banner"
-                className="kenburns h-full w-full object-cover object-center"
-              />
+              {current.heroScene === "kite" ? (
+                <KiteScene host={sectionRef} playing={visible && !paused} still={Boolean(reduce)} />
+              ) : (
+                <Picture
+                  src={(current.heroArt ?? current.banner)!}
+                  alt=""
+                  variant="banner"
+                  className="kenburns h-full w-full object-cover object-center"
+                />
+              )}
             </motion.div>
           )}
         </AnimatePresence>
-        <div className="absolute inset-0 bg-black/20" />
+        {current && !current.heroScene && <div className="absolute inset-0 bg-black/20" />}
         {/* film grain lives in CSS, not in the video (noise would bloat the encode) */}
         <div
           className="art-grain pointer-events-none absolute inset-0 opacity-25 [transform:translateZ(0)] [will-change:transform]"
@@ -129,6 +131,12 @@ export default function Billboard() {
 
       {/* rotation controls */}
       <div className="absolute bottom-[4.5vh] right-4 z-10 flex items-center gap-3 md:right-[clamp(1rem,4vw,3.75rem)]">
+        {!reduce && current?.heroScene === "kite" && (
+          <p className="pointer-events-none mr-1 hidden text-sm text-white/85 sm:block">
+            <span className="[@media(hover:none)]:hidden">{strings.kiteHint.pointer}</span>
+            <span className="[@media(hover:hover)]:hidden">{strings.kiteHint.touch}</span>
+          </p>
+        )}
         {!reduce && (
           <button
             type="button"
@@ -153,7 +161,7 @@ export default function Billboard() {
               type="button"
               onClick={() => go(i)}
               className="relative h-6 w-7 py-2.5"
-              aria-label={`${strings.spotlight(i + 1, total)}${i === 0 ? " — reel" : ` — ${spotlight[i - 1].title}`}`}
+              aria-label={`${strings.spotlight(i + 1, total)}${i === 0 ? " — intro" : ` — ${spotlight[i - 1].title}`}`}
               aria-current={i === index ? "true" : undefined}
             >
               <span className="block h-[3px] w-full overflow-hidden rounded-full bg-white/30">
@@ -161,7 +169,7 @@ export default function Billboard() {
                   <span
                     key={`${index}-${rotating}`}
                     className={`block h-full w-full bg-white ${rotating ? "pip-fill" : ""}`}
-                    style={{ animationDuration: `${i === 0 ? REEL_MS : SLIDE_MS}ms` }}
+                    style={{ animationDuration: `${i === 0 ? WALL_MS : SLIDE_MS}ms` }}
                   />
                 )}
               </span>
@@ -170,77 +178,6 @@ export default function Billboard() {
         </div>
       </div>
     </section>
-  );
-}
-
-/**
- * Poster-first reel. The poster <img> is the LCP element and paints
- * immediately; the <video> mounts only after the page has loaded and the
- * browser is idle, and never mounts under prefers-reduced-motion.
- */
-function ReelLayer({ show, playing, reduce }: { show: boolean; playing: boolean; reduce: boolean }) {
-  const [mountVideo, setMountVideo] = useState(false);
-  // A decode error AFTER a <source> is chosen does not fall through to the next
-  // <source>, so fall back by hand: WebM → MP4 → poster only.
-  const [format, setFormat] = useState<"webm" | "mp4" | "none">("webm");
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    if (reduce) return;
-    const start = () => {
-      const idle = (
-        window as Window & {
-          requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-        }
-      ).requestIdleCallback;
-      if (idle) idle(() => setMountVideo(true), { timeout: 1500 });
-      else setTimeout(() => setMountVideo(true), 200);
-    };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-    return () => window.removeEventListener("load", start);
-  }, [reduce]);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (playing) void video.play().catch(() => {});
-    else video.pause();
-  }, [playing, mountVideo, format]);
-
-  return (
-    <div
-      className="absolute inset-0 transition-opacity duration-700"
-      style={{ opacity: show ? 1 : 0 }}
-      aria-hidden
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={REEL.poster}
-        alt=""
-        className="absolute inset-0 h-full w-full object-cover"
-        fetchPriority="high"
-        decoding="async"
-      />
-      {mountVideo && format !== "none" && (
-        <video
-          key={format}
-          ref={videoRef}
-          onError={() => setFormat((f) => (f === "webm" ? "mp4" : "none"))}
-          className="absolute inset-0 h-full w-full object-cover"
-          poster={REEL.poster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          disablePictureInPicture
-        >
-          {format === "webm" && <source src={REEL.webm} type="video/webm" />}
-          <source src={REEL.mp4} type="video/mp4" />
-        </video>
-      )}
-    </div>
   );
 }
 
@@ -319,6 +256,12 @@ function ReelCopy({
           <InfoIcon width={20} height={20} />
           {pt.infoLabel}
         </button>
+        <Link
+          href="/watch"
+          className="flex items-center gap-2 rounded px-3 py-2.5 text-base font-semibold text-white underline decoration-white/40 decoration-2 underline-offset-[6px] transition hover:decoration-white"
+        >
+          {strings.playTrailers}
+        </Link>
       </motion.div>
     </motion.div>
   );

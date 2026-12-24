@@ -21,7 +21,7 @@ interface UIStrings {
   gateHeading: string;
   gateSub: string;
   switchHeading: string;
-  nav: { home: string; projects: string; skills: string; about: string; blog: string; contact: string };
+  nav: { home: string; projects: string; trailers: string; skills: string; about: string; blog: string; contact: string };
   resume: string;
   clickToSkip: string;
   moreLikeThis: string;
@@ -40,6 +40,41 @@ interface UIStrings {
   article: string;
   minRead: (n: number) => string;
   sameClient: string;
+  playSomething: string;
+  finding: string;
+  cancel: string;
+  myList: string;
+  addToList: string;
+  removeFromList: string;
+  like: string;
+  sendList: string;
+  listMessage: (list: string) => string;
+  skip: string;
+  playTrailers: string;
+  kiteHint: { pointer: string; touch: string };
+  still: { heading: string; text: string; keep: string; write: string };
+  watch: {
+    back: string;
+    episodes: string;
+    previous: string;
+    next: string;
+    play: string;
+    pause: string;
+    seek: string;
+    fullscreen: string;
+    visit: string;
+    credits: string;
+    writtenBy: string;
+    starring: string;
+    builtWith: string;
+    locations: string;
+    footage: string;
+    endHeading: string;
+    endText: string;
+    start: string;
+    again: string;
+    browse: string;
+  };
   privateNote: string;
   topTen: (n: number) => string;
   nowShowing: string;
@@ -62,7 +97,7 @@ const en: UIStrings = {
   gateSub:
     "Same projects, three narrations. Pick the voice you want the work told in — switch anytime from the avatar up top.",
   switchHeading: "Re-watch in another language",
-  nav: { home: "Home", projects: "Projects", skills: "Skills", about: "About", blog: "Blog", contact: "Contact" },
+  nav: { home: "Home", projects: "Projects", trailers: "Trailers", skills: "Skills", about: "About", blog: "Blog", contact: "Contact" },
   resume: "Résumé",
   clickToSkip: "Click to skip",
   moreLikeThis: "More Like This",
@@ -81,6 +116,47 @@ const en: UIStrings = {
   article: "Article",
   minRead: (n) => `${n} min read`,
   sameClient: "Same client",
+  playSomething: "Play something",
+  finding: "Finding something for you",
+  cancel: "Cancel",
+  myList: "My List",
+  addToList: "Add to My List",
+  removeFromList: "Remove from My List",
+  like: "I like this",
+  sendList: "Send me your list on WhatsApp",
+  listMessage: (list) =>
+    `Hi Amineddine! Here's my list from your portfolio. I really like these:\n\n${list}\n\nI'd love something in the same spirit. Can we talk?`,
+  skip: "Skip",
+  playTrailers: "Play all trailers",
+  kiteHint: { pointer: "Move to fly the kite, click to jump", touch: "Tap to jump" },
+  still: {
+    heading: "Are you still watching?",
+    text: "If something here caught your eye, I'd love to hear which one.",
+    keep: "Keep watching",
+    write: "Write to me",
+  },
+  watch: {
+    back: "Back to browse",
+    episodes: "Episodes",
+    previous: "Previous trailer",
+    next: "Next trailer",
+    play: "Play",
+    pause: "Pause",
+    seek: "Seek",
+    fullscreen: "Fullscreen",
+    visit: "Visit live site",
+    credits: "Credits",
+    writtenBy: "Designed and developed by",
+    starring: "Starring, in order of appearance",
+    builtWith: "Built with",
+    locations: "Filmed on location in",
+    footage: "Every trailer was recorded from the client's live website.",
+    endHeading: "The next one could be yours",
+    endText: "Tell me about your business and what the site should do. I'll reply with a plan.",
+    start: "Start your project",
+    again: "Watch again",
+    browse: "Browse all the work",
+  },
   privateNote: "Private build — login-gated, so there's no public link. Ask for a walkthrough.",
   topTen: (n) => `Number ${n} in the Top 10`,
   nowShowing: "Now Showing",
@@ -114,7 +190,7 @@ const fr: UIStrings = {
   gateSub:
     "Mêmes projets, trois narrations. Choisissez la voix qui vous parle — changez à tout moment depuis l'avatar en haut.",
   switchHeading: "Revoir dans une autre langue",
-  nav: { home: "Accueil", projects: "Projets", skills: "Compétences", about: "À propos", blog: "Blog", contact: "Contact" },
+  nav: { home: "Accueil", projects: "Projets", trailers: "Bandes-annonces", skills: "Compétences", about: "À propos", blog: "Blog", contact: "Contact" },
   resume: "CV",
   clickToSkip: "Cliquez pour passer",
   moreLikeThis: "À voir aussi",
@@ -133,6 +209,47 @@ const fr: UIStrings = {
   article: "Article",
   minRead: (n) => `${n} min de lecture`,
   sameClient: "Même client",
+  playSomething: "Surprenez-moi",
+  finding: "On vous trouve quelque chose",
+  cancel: "Annuler",
+  myList: "Ma liste",
+  addToList: "Ajouter à ma liste",
+  removeFromList: "Retirer de ma liste",
+  like: "J'aime",
+  sendList: "Envoyez-moi votre liste sur WhatsApp",
+  listMessage: (list) =>
+    `Bonjour Amineddine ! Voici ma liste depuis votre portfolio. J'aime beaucoup ces projets :\n\n${list}\n\nJ'aimerais quelque chose dans le même esprit. On en parle ?`,
+  skip: "Passer",
+  playTrailers: "Lire les bandes-annonces",
+  kiteHint: { pointer: "Bougez pour piloter l'aile, cliquez pour sauter", touch: "Touchez pour sauter" },
+  still: {
+    heading: "Vous êtes toujours là ?",
+    text: "Si un projet vous a plu, dites-moi lequel, ça m'intéresse.",
+    keep: "Continuer",
+    write: "M'écrire",
+  },
+  watch: {
+    back: "Retour au catalogue",
+    episodes: "Épisodes",
+    previous: "Bande-annonce précédente",
+    next: "Bande-annonce suivante",
+    play: "Lecture",
+    pause: "Pause",
+    seek: "Avancer ou reculer",
+    fullscreen: "Plein écran",
+    visit: "Voir le site",
+    credits: "Générique",
+    writtenBy: "Conçu et développé par",
+    starring: "Avec, par ordre d'apparition",
+    builtWith: "Réalisé avec",
+    locations: "Tourné à",
+    footage: "Chaque bande-annonce a été enregistrée sur le site en ligne du client.",
+    endHeading: "Le prochain pourrait être le vôtre",
+    endText: "Parlez-moi de votre activité et de ce que le site doit faire. Je vous réponds avec un plan.",
+    start: "Lancer votre projet",
+    again: "Revoir",
+    browse: "Parcourir les projets",
+  },
   privateNote: "Projet privé — protégé par connexion, donc pas de lien public. Demandez une démo.",
   topTen: (n) => `Numéro ${n} du Top 10`,
   nowShowing: "À l'affiche",

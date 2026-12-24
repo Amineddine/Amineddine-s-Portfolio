@@ -53,6 +53,24 @@
     "mobileWidth": 520,
     "mobileHeight": 13128
   },
+  "kite-fun-morocco": {
+    "url": "https://www.kitefunmorocco.com/en",
+    "capturedAt": "2026-12-24",
+    "pageHeight": 13495,
+    "duration": 18.9,
+    "fps": 48,
+    "webm": "/previews/kite-fun-morocco.19e1f34d.webm",
+    "mp4": "/previews/kite-fun-morocco.1eee8949.mp4",
+    "bytes": {
+      "webm": 1118060,
+      "mp4": 1361537
+    },
+    "poster": "/previews/kite-fun-morocco-poster.97b464f8.webp",
+    "og": "/previews/og-kite-fun-morocco.8599e94b.jpg",
+    "mobile": "/previews/kite-fun-morocco-mobile.ac1a70d7.webp",
+    "mobileWidth": 520,
+    "mobileHeight": 16000
+  },
   "mahal-productions": {
     "url": "https://www.mahalfilms-productions.com/",
     "capturedAt": "2026-11-27",

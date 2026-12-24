@@ -11,16 +11,16 @@ import { itemCopy, t, type Locale } from "@/data/i18n";
 import type { CatalogItem, LinkKind, Persona } from "@/lib/types";
 import PlaceholderArt, { Picture } from "./PlaceholderArt";
 import PreviewVideo from "./PreviewVideo";
+import ListButtons from "./ListButtons";
 import {
   PlayIcon,
-  PlusIcon,
-  ThumbIcon,
   CloseIcon,
   GithubIcon,
   ExternalIcon,
   ExpandIcon,
 } from "./icons";
 import { EASE_OUT } from "@/lib/motion";
+import { openingTransform } from "@/lib/origin";
 
 const linkMeta: Record<LinkKind, { label: string }> = {
   github: { label: "GitHub" },
@@ -45,6 +45,7 @@ function closedPath(persona: string | null): string {
 export default function DetailModal() {
   const { activeItemId, openItem, closeItem: clearItem, persona, locale } = usePersona();
   const item = activeItemId ? getItem(activeItemId) : undefined;
+  const reduce = useReducedMotion();
 
   // Projects have real, crawlable title pages. While one is open the address
   // bar shows /title/[id] (shareable), without a route transition; closing
@@ -110,15 +111,25 @@ export default function DetailModal() {
           transition={{ duration: 0.25 }}
           onClick={closeItem}
         >
+          {/* the title's own colour, spilling out from behind it */}
+          <motion.div
+            key={`glow-${item.id}`}
+            aria-hidden
+            className="pointer-events-none fixed inset-0"
+            style={{ background: `radial-gradient(60% 55% at 50% 12%, ${item.accent[0]}59, transparent 72%)` }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.9 } }}
+          />
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-labelledby="title-modal-heading"
             className="relative mx-auto w-full max-w-[900px] overflow-hidden bg-[#181818] shadow-2xl md:rounded-lg"
-            initial={{ y: 40, opacity: 0, scale: 0.98 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 30, opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.32, ease: EASE_OUT }}
+            style={{ transformOrigin: "50% 0%" }}
+            initial={reduce ? { opacity: 0 } : openingTransform()}
+            animate={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+            exit={{ y: 30, opacity: 0, scale: 0.98, transition: { duration: 0.25 } }}
+            transition={{ duration: 0.5, ease: EASE_OUT, opacity: { duration: 0.2 } }}
             onClick={(e) => e.stopPropagation()}
           >
             <ModalBody
@@ -175,7 +186,11 @@ function ModalBody({
   return (
     <>
       {/* banner */}
-      <div className="relative aspect-[16/8] w-full">
+      <div
+        className="relative aspect-[16/8] w-full bg-cover bg-center"
+        // the card's own image, already cached, holds the frame while it grows
+        style={item.image ? { backgroundImage: `url("${item.image.replace(/\.webp$/, "-640.avif")}")` } : undefined}
+      >
         <PlaceholderArt item={item} variant="banner" priority />
         {item.video && !reduce && (
           <video
@@ -192,7 +207,7 @@ function ModalBody({
         )}
         {/* captured site: its scroll-through trailer plays while the title is open */}
         {!item.video && item.preview && <PreviewVideo preview={item.preview} active />}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/70 via-35% to-transparent to-75%" />
         <button
           type="button"
           onClick={onClose}
@@ -230,20 +245,7 @@ function ModalBody({
                 {copy.cta.label}
               </a>
             )}
-            <button
-              type="button"
-              className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/50 text-white transition hover:border-white"
-              aria-label="Add to list"
-            >
-              <PlusIcon width={18} height={18} />
-            </button>
-            <button
-              type="button"
-              className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/50 text-white transition hover:border-white"
-              aria-label="Looks good"
-            >
-              <ThumbIcon width={18} height={18} />
-            </button>
+            <ListButtons item={item} size="md" />
           </div>
         </div>
       </div>

@@ -12,6 +12,7 @@ export default function ContentRow({
   items = [],
   numbered = false,
   children,
+  action,
 }: {
   id: string;
   title: string;
@@ -20,6 +21,8 @@ export default function ContentRow({
   numbered?: boolean;
   /** custom cards (e.g. blog posts) in place of catalog items */
   children?: ReactNode;
+  /** a link beside the row title */
+  action?: ReactNode;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef(null);
@@ -43,6 +46,7 @@ export default function ContentRow({
         className="relative mb-1 px-4 text-base font-semibold tracking-tight text-[#e5e5e5] [text-shadow:0_1px_6px_rgba(0,0,0,0.85)] sm:text-lg md:px-[clamp(1rem,4vw,3.75rem)] md:text-xl"
       >
         {title}
+        {action}
       </motion.h2>
 
       <div className="group/row relative">

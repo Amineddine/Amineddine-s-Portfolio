@@ -1,6 +1,7 @@
 // Descriptive alt text for each captured site preview (poster / trailer).
 // Kept apart from seo.ts so the client bundle carries only these short strings.
 export const PREVIEW_ALT: Record<string, string> = {
+  "kite-fun-morocco": "Kite Fun Morocco website homepage: kitesurf and wingfoil school in Dakhla",
   "idol-trans": "IDOL TRANS website homepage: private 4×4 journeys and transfers in Morocco",
   "morocco-travel-4x4": "Morocco Travel 4×4 website homepage: private 4×4 tours through the Sahara, Atlas and Imperial Cities",
   "moroccan-mirage": "Moroccan Mirage website homepage: luxury travel in Morocco",

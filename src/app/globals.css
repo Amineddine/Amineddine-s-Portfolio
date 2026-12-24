@@ -419,3 +419,252 @@ body {
     animation: none !important;
   }
 }
+
+/* ───────────────────────────────────────────────────────────────────────────
+   PROFILE LOADING RING, THUMBS-UP BURST
+   ─────────────────────────────────────────────────────────────────────────── */
+.profile-ring {
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  border-radius: 50%;
+  background: conic-gradient(transparent 12%, var(--nf-red));
+  -webkit-mask: radial-gradient(closest-side, transparent 82%, #000 84%);
+  mask: radial-gradient(closest-side, transparent 82%, #000 84%);
+  animation: ring-turn 0.8s linear infinite;
+}
+@keyframes ring-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.like-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.like-burst i {
+  position: absolute;
+  left: calc(50% - 1.5px);
+  top: calc(50% - 5px);
+  width: 3px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--nf-red-bright);
+  animation: burst 0.55s var(--ease-out-nf) both;
+}
+@keyframes burst {
+  from {
+    transform: translateY(-14px) scaleY(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-34px) scaleY(0.2);
+    opacity: 0;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   PLAY SOMETHING — a 12-sided wheel of posters. --r is the ring's radius:
+   half a face over tan(180deg / 12).
+   ─────────────────────────────────────────────────────────────────────────── */
+.wheel-stage {
+  --w: clamp(190px, 34vw, 420px);
+  --r: calc(var(--w) * 1.93);
+  width: var(--w);
+  aspect-ratio: 16 / 9;
+  perspective: 1300px;
+}
+.wheel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.wheel-face {
+  position: absolute;
+  inset: 0 5px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--nf-card);
+  backface-visibility: hidden;
+  transition: opacity 0.35s, box-shadow 0.35s;
+}
+.wheel-face[data-landed="rest"] {
+  opacity: 0.18;
+}
+.wheel-face[data-landed="pick"] {
+  box-shadow: 0 0 0 4px var(--nf-red), 0 0 90px rgba(229, 9, 20, 0.55);
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   /watch — the trailer player
+   ─────────────────────────────────────────────────────────────────────────── */
+.watch-range {
+  --p: 0%;
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+.watch-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--nf-red) var(--p), rgba(255, 255, 255, 0.3) var(--p));
+}
+.watch-range::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--nf-red) var(--p), rgba(255, 255, 255, 0.3) var(--p));
+}
+.watch-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--nf-red);
+}
+.watch-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--nf-red);
+}
+.credits-roll {
+  animation: credits 34s linear both;
+}
+@keyframes credits {
+  from {
+    transform: translateY(100svh);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .credits-roll {
+    animation: none !important;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   POSTER WALL — tilted columns of real posters (hero slide 0, profile gate)
+   ─────────────────────────────────────────────────────────────────────────── */
+.wall {
+  --mx: 0;
+  --my: 0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1200px;
+}
+.wall-plane {
+  position: absolute;
+  display: flex;
+  gap: 14px;
+  transform-origin: 50% 50%;
+  transition: transform 0.9s var(--ease-out-nf);
+}
+.wall-hero .wall-plane {
+  width: max(82vw, 900px);
+  left: 41%;
+  top: -45%;
+  transform: rotateX(calc(22deg - var(--my) * 7deg)) rotateY(calc(-16deg + var(--mx) * 9deg)) rotateZ(9deg);
+}
+.wall-gate {
+  z-index: -1;
+}
+.wall-gate .wall-plane {
+  width: max(130vw, 1200px);
+  left: 50%;
+  top: -50%;
+  margin-left: calc(max(130vw, 1200px) / -2);
+  transform: rotateX(calc(28deg - var(--my) * 7deg)) rotateY(calc(var(--mx) * 9deg)) rotateZ(-10deg);
+}
+.wall-gate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(12, 12, 12, 0.9), transparent 24%, transparent 82%, rgba(12, 12, 12, 0.85)),
+    radial-gradient(75% 70% at 50% 50%, rgba(12, 12, 12, 0.93) 35%, rgba(12, 12, 12, 0.6));
+  transition: opacity 0.6s;
+}
+.wall-gate[data-rush] .wall-plane {
+  transform: rotateX(28deg) rotateZ(-10deg) translateZ(1000px);
+  transition: transform 1s cubic-bezier(0.6, 0, 0.9, 0.4);
+}
+.wall-gate[data-rush]::after {
+  opacity: 0.45;
+}
+.gate[data-picked] > :not(.wall):not(.gate-loading) {
+  opacity: 0 !important;
+  transition: opacity 0.25s;
+}
+.wall-column {
+  flex: 1;
+  height: max-content;
+  animation: wall-slide 60s linear infinite;
+}
+.wall-column:nth-child(even) {
+  animation-direction: reverse;
+}
+.wall[data-paused] .wall-column {
+  animation-play-state: paused;
+}
+.wall-tile {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--nf-card);
+}
+@keyframes wall-slide {
+  to {
+    transform: translateY(-50%);
+  }
+}
+@media (max-width: 767px) {
+  .wall-hero .wall-plane {
+    left: -30%;
+    top: -30%;
+    opacity: 0.5;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   CINEMA — curtains and the rows of seats
+   ─────────────────────────────────────────────────────────────────────────── */
+.cinema-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 22%, transparent 70%, rgba(0, 0, 0, 0.7)),
+    repeating-linear-gradient(
+      90deg,
+      #4d0307 0,
+      #a30811 2.2vw,
+      #e50914 3.4vw,
+      #8a060d 4.8vw,
+      #4d0307 6.4vw
+    );
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+}
+.cinema-seats {
+  position: absolute;
+  inset: auto -4% 0;
+  height: 26svh;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='130'%3E%3Cpath d='M12 130V44Q12 14 42 14H108Q138 14 138 44V130Z' fill='%23070304'/%3E%3Cpath d='M12 60V44Q12 14 42 14H108Q138 14 138 44V60' fill='none' stroke='%23e50914' stroke-opacity='.55' stroke-width='2'/%3E%3C/svg%3E") 75px 100% / 150px 130px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='150'%3E%3Cpath d='M9 150V34Q9 10 32 10H78Q101 10 101 34V150Z' fill='%23120507'/%3E%3Cpath d='M9 46V34Q9 10 32 10H78Q101 10 101 34V46' fill='none' stroke='%23ff5a4a' stroke-opacity='.5' stroke-width='1.6'/%3E%3C/svg%3E") 0 100% / 110px 175px repeat-x;
+}

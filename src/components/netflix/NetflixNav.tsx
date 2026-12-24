@@ -9,15 +9,17 @@ import { CV_PATH } from "@/data/personas";
 import { t } from "@/data/i18n";
 import { scrollToId, scrollToTop } from "@/lib/scroll";
 import PersonaSwitcher from "./PersonaSwitcher";
+import PlaySomething from "./PlaySomething";
 import { BriefcaseIcon } from "./icons";
 import AzMark from "@/components/brand/AzMark";
 
-type NavKey = "home" | "projects" | "skills" | "about" | "blog" | "contact";
+type NavKey = "home" | "projects" | "trailers" | "skills" | "about" | "blog" | "contact";
 // Browse-page actions. Off the browse page (the blog), every item except
 // Contact (each page has the footer) and Blog leads back to the browse page.
 const navItems: { key: NavKey; action?: (open: (id: string) => void) => void }[] = [
   { key: "home", action: () => scrollToTop() },
   { key: "projects", action: () => scrollToId("row-web") },
+  { key: "trailers" }, // a real link, like the blog
   { key: "skills", action: () => scrollToId("row-skills") },
   { key: "about", action: (open) => open(billboardId) },
   { key: "blog" }, // a real link — see below
@@ -68,13 +70,13 @@ export default function NetflixNav() {
         <ul className="hidden items-center gap-5 md:flex">
           {navItems.map((item) => (
             <li key={item.key}>
-              {item.key === "blog" ? (
+              {item.key === "blog" || item.key === "trailers" ? (
                 <Link
-                  href="/blog"
-                  aria-current={onBlog ? "page" : undefined}
-                  className={`text-sm transition-colors duration-200 hover:text-white ${onBlog ? "font-semibold text-white" : "text-[#e5e5e5]"}`}
+                  href={item.key === "blog" ? "/blog" : "/watch"}
+                  aria-current={onBlog && item.key === "blog" ? "page" : undefined}
+                  className={`text-sm transition-colors duration-200 hover:text-white ${onBlog && item.key === "blog" ? "font-semibold text-white" : "text-[#e5e5e5]"}`}
                 >
-                  {strings.nav.blog}
+                  {strings.nav[item.key]}
                 </Link>
               ) : (
                 <button
@@ -92,6 +94,7 @@ export default function NetflixNav() {
         </ul>
 
         <div className="ml-auto flex items-center gap-2.5 sm:gap-3">
+          {!offBrowse && <PlaySomething />}
           <a
             href={CV_PATH}
             target="_blank"

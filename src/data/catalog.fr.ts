@@ -670,6 +670,23 @@ export const catalogFr: Record<string, Partial<Record<Persona, FrCopy>>> = {
       cta: "Y jeter un œil",
     },
   },
+  "kite-fun-morocco": {
+    recruiter: {
+      blurb:
+        "Le site d'une école mobile de kitesurf et de wingfoil à Dakhla, sur la côte atlantique du Maroc. Cours, location de matériel, séjours d'une semaine, hébergement et excursions, en français et en anglais, avec tous les prix affichés en euros et en dirhams. On touche une formule et on la réserve, par WhatsApp ou par formulaire. Le vent de Dakhla en direct est sur la page d'accueil : c'est la première chose qu'un kitesurfeur regarde.",
+      cta: "Voir le site",
+    },
+    developer: {
+      blurb:
+        "Next.js sur Vercel. Le scroll fait voler un rider détouré à travers le hero et devant un soleil rayé. Plus bas, un panneau de vent lit Open-Meteo, actualisé toutes les 15 minutes, avec les prochaines heures en nœuds et un champ de traînées de vent en fond. La lagune de Dakhla est une carte illustrée construite sur les données OpenStreetMap. FR/EN avec des URL traduites, des formules reliées à la réservation et un formulaire envoyé par e-mail à l'école.",
+      cta: "Voir le site",
+    },
+    curious: {
+      blurb:
+        "Dakhla, c'est une langue de sable entre une lagune turquoise et l'Atlantique, avec du vent presque toute l'année. Ibrahim y enseigne le kitesurf depuis son 4x4, là où le vent est bon ce jour-là. Faites défiler sa page d'accueil et un kitesurfeur saute à travers le soleil. Continuez, et elle vous dit combien ça souffle là-bas en ce moment.",
+      cta: "Y jeter un œil",
+    },
+  },
   "idol-trans": {
     recruiter: {
       blurb:
